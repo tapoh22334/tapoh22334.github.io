@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { works } from "../data/works";
+const featured = works.filter((w) => w.featured);
+const social = [
+  { label: "X", url: "#" },
+  { label: "GitHub", url: "https://github.com/tapoh22334" },
+  { label: "YouTube", url: "#" },
+  { label: "BOOTH", url: "https://tapoh.booth.pm/" },
+];
+---
+<Base>
+  <main class="wrap">
+    <section class="hero">
+      <img class="avatar" src="/images/bio.jpg" alt="">
+      <div>
+        <h1>tapoh</h1>
+        <p>机の上で使う小さなアプリと、ブラウザで遊べるゲームを作っている。</p>
+        <div class="social">{social.map((s) => <a href={s.url}>{s.label}</a>)}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>注目の作品</h2><a href="/works/">すべての作品 →</a></div>
+      <div class="cards">
+        {featured.map((w) => (
+          <article class="card">
+            <div class="thumb"><img src={w.image} alt=""></div>
+            <div class="body">
+              <span class="kind">{w.kind}</span>
+              <h3><a href={`/works/${w.slug}/`}>{w.title}</a></h3>
+              <p>{w.one}</p>
+              <a class="btn" href={w.action.url}>{w.action.label}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

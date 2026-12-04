@@ -1,0 +1,21 @@
+---
+const { title = "tapoh" } = Astro.props;
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <link rel="stylesheet" href="/style.css">
+  <script is:inline src="/switch.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap">
+    <a class="logo" href="/">tapoh</a>
+    <nav class="nav"><a href="/works/">作品</a><a href="/about/">About</a></nav>
+  </div></header>
+  <slot />
+  <footer class="site-footer"><div class="wrap">© tapoh</div></footer>
+</body>
+</html>

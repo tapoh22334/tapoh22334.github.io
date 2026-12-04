@@ -1,0 +1,74 @@
+--- /home/iwase/working/tapoh22334.github.io/_config.yml	2026-11-30 12:51:27.902083238 +0900
++++ _config.yml	2026-12-04 14:53:03.911583568 +0900
+@@ -16,7 +16,7 @@
+ 
+ # Site Settings
+ locale                   : "ja-JP"
+-title                    : "tapohのサイト"
++title                    : "tapoh"
+ title_separator          : "-"
+ subtitle                 : # site tagline that appears below site title in masthead
+ name                     : "tapoh"
+@@ -96,7 +96,7 @@
+ 
+ # Analytics
+ analytics:
+-  provider               : "google-gtag" # false (default), "google", "google-universal", "google-gtag", "custom"
++  provider               : false # false (default), "google", "google-universal", "google-gtag", "custom"
+   google:
+     tracking_id          : "G-86QEMN19NJ"
+     anonymize_ip         : false # true, false (default)
+@@ -106,7 +106,7 @@
+ author:
+   name             : "tapoh"
+   avatar           : "/assets/images/bio.jpg" # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
+-  bio              : "I am a tori."
++  bio              : "机の上で使う小さなアプリとゲームを作っている。"
+   location         : "Kawasaki-City"
+   email            :
+   links:
+@@ -116,9 +116,9 @@
+     - label: "Website"
+       icon: "fas fa-fw fa-link"
+       # url: "https://your-website.com"
+-      #- label: "Twitter"
+-      #  icon: "fab fa-fw fa-twitter-square"
+-      #  url: "https://twitter.com/tapoh22334"
++    - label: "X"
++      icon: "fab fa-fw fa-twitter-square"
++      url: "#"
+     - label: "Facebook"
+       icon: "fab fa-fw fa-facebook-square"
+       # url: "https://facebook.com/"
+@@ -128,9 +128,12 @@
+     - label: "Instagram"
+       icon: "fab fa-fw fa-instagram"
+       # url: "https://instagram.com/"
+-      #- label: "YouTube"
+-      #  icon: "fab fa-fw fa-youtube"
+-      #  url: "https://www.youtube.com/@tapoh"
++    - label: "YouTube"
++      icon: "fab fa-fw fa-youtube"
++      url: "#"
++    - label: "BOOTH"
++      icon: "fas fa-fw fa-store"
++      url: "https://tapoh.booth.pm/"
+ 
+ # Site Footer
+ footer:
+@@ -153,9 +156,12 @@
+     - label: "Instagram"
+       icon: "fab fa-fw fa-instagram"
+       # url:
+-      #- label: "YouTube"
+-      #  icon: "fab fa-fw fa-youtube"
+-      #  url: "https://www.youtube.com/@tapoh"
++    - label: "YouTube"
++      icon: "fab fa-fw fa-youtube"
++      url: "#"
++    - label: "BOOTH"
++      icon: "fas fa-fw fa-store"
++      url: "https://tapoh.booth.pm/"
+ 
+ 
+ # Reading Files

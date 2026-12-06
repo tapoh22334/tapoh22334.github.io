@@ -1,5 +1,5 @@
---- /home/iwase/working/tapoh22334.github.io/_config.yml	2026-11-30 12:51:27.902083238 +0900
-+++ _config.yml	2026-12-04 14:53:03.911583568 +0900
+--- ../_config.yml	2026-11-30 12:51:27.902083238 +0900
++++ /home/iwase/tmp/tapoh-redesign/a-spike/_config.yml	2026-12-04 14:53:03.911583568 +0900
 @@ -16,7 +16,7 @@
  
  # Site Settings

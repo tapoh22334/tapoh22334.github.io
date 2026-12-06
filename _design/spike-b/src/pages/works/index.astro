@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { works, groups, pageOf } from "../../data/works";
+---
+<Base title="作品 - tapoh">
+  <main class="wrap">
+    <h1 class="page-title">作品</h1>
+    {groups.map((g) => (
+      <section class="group">
+        <h2>{g.kind}<small>{g.note}</small></h2>
+        {works.filter((w) => w.kind === g.kind).map((w) => (
+          <div class="row">
+            <div class="thumb">{w.image ? <img src={`/images/${w.image}`} alt="" /> : <div class="noimg">{w.slug}</div>}</div>
+            <div>
+              <h3><a href={pageOf(w)}>{w.title}</a></h3>
+              <p>{w.one}</p>
+              <div class="tags">{w.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            </div>
+            <div class="act"><a class={g.kind === "見る・読む" ? "btn ghost" : "btn"} href={w.url}>{w.short}</a></div>
+          </div>
+        ))}
+      </section>
+    ))}
+  </main>
+</Base>

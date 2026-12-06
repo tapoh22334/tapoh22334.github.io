@@ -1,0 +1,13 @@
+---
+import { pageOf, type Work } from "../data/works";
+const { w, button = true } = Astro.props as { w: Work; button?: boolean };
+---
+<article class="card">
+  <div class="thumb">{w.image ? <img src={`/images/${w.image}`} alt="" /> : <div class="noimg">{w.title}</div>}</div>
+  <div class="body">
+    <span class="kind">{w.kind}</span>
+    <h3><a href={pageOf(w)}>{w.title}</a></h3>
+    <p>{w.one}</p>
+    {button && <a class="btn" href={w.url}>{w.label}</a>}
+  </div>
+</article>

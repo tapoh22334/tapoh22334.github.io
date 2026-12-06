@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tapoh.net 再設計 A 案と B 案</title>
+<style>
+/* VOICE: 判断のための比較表。飾らず、画面写真を主役にする
+   IDEA: 2 枚の試し刷りを机に並べて見比べる
+   PICTURE: A 案と B 案の画面写真を左右に並べる
+   COLOUR and TYPE: 白と墨、差し色は提案中の青 1 色。端末のゴシック体
+   LAYOUT: 上に結論と切り替え、下に 2 列の画面写真。600px 未満ではタブで 1 列 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1f2328,#e6e6e6);--muted:light-dark(#59636e,#9da5ae);--line:light-dark(#d8dee4,#30363d);--surface:light-dark(#f6f8fa,#1c1e21);--accent:light-dark(#2563eb,#60a5fa);--on:light-dark(#fff,#0b1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.3;margin:0 0 12px;text-wrap:balance;font-feature-settings:"palt"}
+h2{font-size:20px;margin:0 0 12px;font-feature-settings:"palt"}
+p{margin:0 0 10px}
+.lead{color:var(--muted);max-width:52em}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.point{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface)}
+.point h2{font-size:17px;margin-bottom:6px}
+.point ul{margin:0;padding-left:1.2em;color:var(--ink)}
+.point li{margin:2px 0}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lbl{font-size:13px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.pair.sp{grid-template-columns:repeat(2,minmax(0,390px));justify-content:center;gap:40px}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+figcaption small{font-weight:400;color:var(--muted);font-size:13px}
+.shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.only{display:none}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.colors .pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+.colors .pair.sp{grid-template-columns:repeat(3,minmax(0,300px))}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:600px){
+  .pair,.pair.sp,.colors .pair,.colors .pair.sp{grid-template-columns:1fr}
+  .pick-ab .only{display:inline-flex}
+  .pair figure.hide{display:none}
+}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>tapoh.net の再設計:A 案と B 案を同じ内容で作った</h1>
+    <p class="lead">トップ・作品一覧・作品ページ(鳩時計時報)の 3 画面を、両案とも実際にビルドし、画面を保存した。文言・画像・作品のデータは両案で同じである。違うのは構築方法だけである。</p>
+    <div class="points">
+      <section class="point">
+        <h2>A 案:Jekyll と minimal-mistakes を残す</h2>
+        <ul>
+          <li>左のプロフィール欄が残り、本文の幅が狭い</li>
+          <li>スマートフォンでは、SNS のリンクは「フォロー」ボタンを押すまで表示されない</li>
+          <li>作品ページの冒頭は、画像に文字を重ねるテーマのレイアウトになる</li>
+          <li>現在の URL とデプロイの仕組みがそのまま使える</li>
+        </ul>
+      </section>
+      <section class="point">
+        <h2>B 案:Astro で作り直す(推奨)</h2>
+        <ul>
+          <li>自己紹介のすぐ下に SNS のリンクが並び、スマートフォンでも見える</li>
+          <li>作品ページをスクロールせずに見える範囲に、説明・入手ボタン・画像が収まる</li>
+          <li>作品のデータ 1 つから、トップ・一覧・作品ページを作れる</li>
+          <li>デプロイの仕組みを作り直す必要がある</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="表示の切り替え">
+  <div class="wrap">
+    <span class="lbl">画面</span>
+    <div class="seg" data-key="page">
+      <button aria-pressed="true" data-v="top">トップ</button>
+      <button aria-pressed="false" data-v="works">作品一覧</button>
+      <button aria-pressed="false" data-v="work">作品ページ</button>
+    </div>
+    <span class="lbl">幅</span>
+    <div class="seg" data-key="dev">
+      <button aria-pressed="true" data-v="pc">PC</button>
+      <button aria-pressed="false" data-v="sp">スマートフォン</button>
+    </div>
+    <span class="pick-ab"><span class="seg only" data-key="ab">
+      <button aria-pressed="true" data-v="a">A 案</button>
+      <button aria-pressed="false" data-v="b">B 案</button>
+    </span></span>
+  </div>
+</nav>
+
+<main>
+  <section class="band">
+    <div class="wrap">
+      <div class="pair" id="pair">
+        <figure id="fa"><figcaption>A 案<small>Jekyll + minimal-mistakes</small></figcaption><div class="shot"><img id="ia" alt="A 案の画面"></div></figure>
+        <figure id="fb"><figcaption>B 案<small>Astro</small></figcaption><div class="shot"><img id="ib" alt="B 案の画面"></div></figure>
+      </div>
+      <p class="note">PC 幅は 1440px、スマートフォン幅は 390px で画面を保存した。画像は縮小して表示している。</p>
+    </div>
+  </section>
+
+  <section class="band colors" id="colors">
+    <div class="wrap">
+      <h2>差し色とダークモード(B 案)</h2>
+      <p class="lead">差し色の候補は青と青緑の 2 つである。ダークモードは OS の設定に従って切り替わる。上の「画面」と「幅」の切り替えがここにも適用される(作品ページは除く)。</p>
+      <div class="pair" id="cpair">
+        <figure><figcaption>青<small>#2563eb</small></figcaption><div class="shot"><img id="c1" alt="差し色が青の画面"></div></figure>
+        <figure><figcaption>青緑<small>#0f766e</small></figcaption><div class="shot"><img id="c2" alt="差し色が青緑の画面"></div></figure>
+        <figure><figcaption>ダークモード<small>背景 #121212</small></figcaption><div class="shot"><img id="c3" alt="ダークモードの画面"></div></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>自己紹介の一文は仮の文である。X と YouTube のリンク先は空にしてある。判断の記録は <a href="https://github.com/tapoh22334/tapoh22334.github.io/issues/5" style="color:var(--accent)">tapoh22334.github.io の issue #5</a> に残す。</p>
+  </div>
+</footer>
+
+<script>
+{
+  const state = { page: "top", dev: "pc", ab: "a" };
+  const $ = (id) => document.getElementById(id);
+  const render = () => {
+    const { page, dev, ab } = state;
+    $("ia").src = `img/a-${page}-${dev}.png`;
+    $("ib").src = `img/b-${page}-${dev}.png`;
+    $("pair").className = "pair " + dev;
+    $("fa").classList.toggle("hide", ab !== "a");
+    $("fb").classList.toggle("hide", ab !== "b");
+    const cp = page === "work" ? "top" : page;
+    $("c1").src = `img/b-${cp}-${dev}.png`;
+    $("c2").src = `img/b-${cp}-teal-${dev}.png`;
+    $("c3").src = `img/b-${cp}-dark-${dev}.png`;
+    $("cpair").className = "pair " + dev;
+    for (const seg of document.querySelectorAll(".seg")) {
+      for (const b of seg.querySelectorAll("button")) b.setAttribute("aria-pressed", String(state[seg.dataset.key] === b.dataset.v));
+    }
+  };
+  for (const seg of document.querySelectorAll(".seg")) {
+    seg.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      state[seg.dataset.key] = b.dataset.v;
+      render();
+    });
+  }
+  render();
+}
+</script>
+</body>
+</html>

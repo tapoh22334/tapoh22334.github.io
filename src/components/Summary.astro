@@ -1,0 +1,26 @@
+---
+// まとめのページ(/works/・/game/)。旧サイトの URL の受け皿。各行は作品名・1 行・入手先(ux-motivate/design.md の U-11)。
+// 埋め込みは作品のページにだけ置く(requirements.md の URL の対応)。
+import Base from "../layouts/Base.astro";
+import GetLinks from "./GetLinks.astro";
+import Tail from "./Tail.astro";
+import { allWorks } from "../lib/works";
+
+interface Props { kind: "アプリ" | "動画"; title: string; lede: string }
+const { kind, title, lede } = Astro.props;
+const works = (await allWorks()).filter((w) => w.data.kind === kind);
+---
+<Base title={`${title} — tapoh`} description={lede} og="/og/site.png">
+  <h1 class="title">{title}</h1>
+  <p class="lede measure">{lede}</p>
+  <div class="summary">
+    {works.map(({ data: w }) => (
+      <section>
+        <p class="name"><a href={w.path}>{w.title}</a>{w.status.value === "unavailable" && <span class="state">現在は利用できない</span>}</p>
+        <p class="one measure">{w.one.text}</p>
+        <GetLinks work={w} inList />
+      </section>
+    ))}
+  </div>
+  <Tail />
+</Base>

@@ -1,0 +1,11 @@
+order: 5
+path: /game/zombie-vs-zundamon/
+title: ゾンビvsずんだもん
+kind: 動画
+one: { text: ずんだもんの球がゾンビの球から逃げる、2D の物理シミュレーションの動画, source: "marble.md#何をするものか" }
+lede: { text: キャラクターのずんだもんの絵を付けた球が、ゾンビの球から逃げる、2D の物理シミュレーションの動画です。, source: "marble.md#何をするものか" }
+status: { value: available, source: "marble.md#何をするものか" }
+get:
+  - { label: YouTube で見る, href: "https://www.youtube.com/watch?v=GZLR9-YuBlY", source: "marble.md#何をするものか" }
+media: { type: youtube, id: GZLR9-YuBlY, title: "ゾンビvsずんだもん | Escape from Zombie Marble Run 2d simulation" }
+og: /og/site.png

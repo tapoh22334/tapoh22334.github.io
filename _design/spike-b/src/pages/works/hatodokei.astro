@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import Card from "../../components/Card.astro";
+import { works, social } from "../../data/works";
+const w = works.find((x) => x.slug === "hatodokei")!;
+const others = works.filter((x) => ["tuiyomi", "makyo", "minipomo"].includes(x.slug));
+---
+<Base title="鳩時計時報 - tapoh">
+  <main>
+    <div class="wrap">
+      <section class="work-hero">
+        <div>
+          <span class="kind">使う · Windows / Mac</span>
+          <h1>{w.title}</h1>
+          <p class="one">一時間ごとに、つくよみちゃんたちが時刻を読み上げる。作業に集中しすぎてしまうときに、時間の区切りを知らせる。</p>
+          <a class="btn" href={w.url}>{w.label}</a>
+          <p class="meta">ソースは <a href="https://github.com/tapoh22334/hatodokei">GitHub</a></p>
+        </div>
+        <div class="shot"><img src={`/images/${w.image}`} alt="鳩時計時報のアイコン" /></div>
+      </section>
+      <div class="prose">
+        <h2>できること</h2>
+        <ul>
+          <li>一時間ごとに時刻を読み上げる。特定の時刻だけ鳴らさないこともできる</li>
+          <li>読み上げる声を選べる。自分の音声ファイルも使える</li>
+          <li>タスクトレイに常駐し、ログイン時に起動する</li>
+        </ul>
+        <h2>作り方</h2>
+        <p>Tauri でデスクトップアプリにし、音声の再生には rodio を使っている。</p>
+        <div class="tags">{["Rust", "Tauri", "React", "TypeScript"].map((t) => <span class="tag">{t}</span>)}</div>
+      </div>
+    </div>
+    <section class="more">
+      <div class="wrap">
+        <div class="section-head"><h2>ほかの作品</h2><a href="/works/">すべての作品 →</a></div>
+        <div class="cards">{others.map((o) => <Card w={o} button={false} />)}</div>
+        <div class="follow">
+          <span>新しい作品は SNS で知らせている</span>
+          <div class="social">{social.slice(0, 3).map((s) => <a href={s.url}>{s.label}</a>)}</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "intro",
+    "target": "sns"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "top",
+      "question": "何を作る人のサイトか",
+      "new_thing": null
+    },
+    {
+      "id": "art",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    },
+    {
+      "id": "intro",
+      "question": "この人は何をどのくらい作っているのか",
+      "new_thing": "Windows のアプリ・ブラウザのゲーム・物理の動画・機械学習の研究を、一人で作り続けていること"
+    }
+  ],
+  "source_node": {
+    "label": "自己紹介を読む",
+    "metadata": {
+      "kind": "consequence",
+      "question": "この人は何をどのくらい作っているのか",
+      "new_thing": "Windows のアプリ・ブラウザのゲーム・物理の動画・機械学習の研究を、一人で作り続けていること"
+    }
+  },
+  "target_node": {
+    "label": "知らせの場所を知る",
+    "metadata": {
+      "kind": "value",
+      "question": "この人の次の作品を、どこで知れるのか",
+      "new_thing": "新しい作品を知らせている SNS の場所"
+    }
+  },
+  "must_know": [
+    "一人で作り続けていて、作品が増えていくこと"
+  ],
+  "must_feel": [
+    "この人の次の作品を見たい"
+  ],
+  "carrier": [
+    {
+      "type": "text",
+      "draft": "自己紹介の直後の 1 文。「新しい作品は X と YouTube で知らせている。コードは GitHub、アプリは BOOTH に置いている。」"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+---
+// 作品のページとまとめのページの末尾(REQ-001-024・REQ-001-012)。ほかの作品へ送るリンクは置かない。
+import SnsSentence from "./SnsSentence.astro";
+interface Props { repo?: string }
+const { repo } = Astro.props;
+---
+<section class="tail measure">
+  <SnsSentence subject />
+  {repo && <p><a class="go" href={repo}>GitHub でソースコードを見る</a></p>}
+  <p><a class="go" href="/">tapoh の作品の一覧を見る</a></p>
+</section>

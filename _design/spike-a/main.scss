@@ -1,0 +1,27 @@
+---
+search: false
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+
+// A 案:テーマの変数だけを上書きする
+$sans-serif: sans-serif;
+$global-font-family: $sans-serif;
+$header-font-family: $sans-serif;
+$text-color: #1f2328;
+$muted-text-color: #59636e;
+$border-color: #d8dee4;
+$primary-color: #2563eb;
+$link-color: #2563eb;
+$link-color-hover: #1d4ed8;
+$link-color-visited: #2563eb;
+$masthead-link-color: #1f2328;
+$masthead-link-color-hover: #2563eb;
+
+@import "minimal-mistakes"; // main partials
+
+body { line-height: 1.8; }
+h1, h2, h3 { font-feature-settings: "palt"; }
+.btn--primary { background-color: #2563eb; }

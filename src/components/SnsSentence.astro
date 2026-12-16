@@ -1,0 +1,22 @@
+---
+// SNS の文(REQ-001-005・REQ-001-024・REQ-001-035)。URL を空にした SNS は、リンクと句を出さない。
+// X と YouTube がどちらも空なら、GitHub の句「コードは GitHub に置いています。」を出す。
+import { site } from "../lib/site";
+
+interface Props { subject?: boolean } // true:作品のページの末尾(主語「作者の tapoh は、」を付ける)
+const { subject = false } = Astro.props;
+const { x, youtube, github } = site.sns;
+const lead = subject ? "作者の tapoh は、" : "";
+---
+{x && youtube && (
+  <p>{lead}新しい作品ができると <a class="go" href={x}>X</a> で知らせ、動画は <a class="go" href={youtube}>YouTube</a> に載せています。</p>
+)}
+{x && !youtube && (
+  <p>{lead}新しい作品ができると <a class="go" href={x}>X</a> で知らせています。</p>
+)}
+{!x && youtube && (
+  <p>{lead}動画を <a class="go" href={youtube}>YouTube</a> に載せています。</p>
+)}
+{!x && !youtube && github && (
+  <p>{lead}コードは <a class="go" href={github}>GitHub</a> に置いています。</p>
+)}

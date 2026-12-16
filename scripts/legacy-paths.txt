@@ -1,0 +1,45 @@
+# 既存の URL の一覧(GATE-ci-urls)。正本は value/001-astro-site/requirements.md の「URL の対応」の表である。
+# 書式:「<パス> [sha256]」。sha256 があれば、出力のファイルが origin/master と同じバイト列であることも見る。
+# 「!<パス>」は出力にあってはならないもの(PR #4 で外した画像)。
+# 画像の行は origin/master(81cb3ffc)の assets/images/・assets/icon/ から作った。
+
+# 「置く」とした URL
+/
+/works/
+/game/
+/online-game/
+/oss/
+/uma/
+/jbdrawer/
+/privacy/b2449b597dadec57/
+/sitemap.xml
+
+# PR #4 で外した画像
+!/assets/images/simplechat-arch.svg
+
+# origin/master の画像と favicon
+/assets/icon/android-chrome-192x192.png b0ca8101c60b8a640d79ca4395a3b8b784c9b05742d4c5fa9df85bd544cc3252
+/assets/icon/android-chrome-512x512.png 0512b55022c60aa920365a136246b0bdd0951836895cb0aa33c34ba366a2ff82
+/assets/icon/apple-touch-icon.png 84dae678d3fcb8d0559df3ee3db944199186b539c658264c42edf28633b8c4f3
+/assets/icon/browserconfig.xml c348b0d6df3d900efef7ae4b4dfc8b62b1737b04d09d4584fef243211c266866
+/assets/icon/favicon-16x16.png 1b6554003e2d188d73a4df6ddd4888bbf2aadec0bd2144d4fcef333de259ef0a
+/assets/icon/favicon-32x32.png 5189624b86637705af79a4f3189006a1a6ec2b723b544321e5716567c6994e1e
+/assets/icon/favicon.ico 5d3f37d58e8916ae791676570c43a835be3f1d41b10ed435e4167fd8a3215fe2
+/assets/icon/mstile-150x150.png 67f07689efdcf8a73a5b7430d55ea6f1ae62f8801eb9f8f03cd7837989463ebb
+/assets/icon/safari-pinned-tab.svg 5f48e0652c0aaed7efa9c310b9e7da0d01852e3c71e3b76591777abde229d559
+/assets/icon/site.webmanifest 310b869434f0ee9d99a110e5ef6bfb41eac115bce2428f562ff5df14378519ff
+/assets/images/bio.jpg 73f6411ec6c7982ef6e3d350a192e930706c482f34df38aae529a08311fbccb3
+/assets/images/header-works.jpg 04be357b913c435d71581c384275227afa21fa6db70b081c4f3c832448876d73
+/assets/images/jbdrawer-abstruct.svg 9d9c4660348c711dd8b55df6c7377623e3ca378c679e4d6b1c999aa13ad75c56
+/assets/images/jbdrawer-architecture.svg 6ab622241ea61e9b6f8616b79af3daeebcf9646817bda230f3360869da8076ce
+/assets/images/jbdrawer-logic.svg d0c6c3b43392313e34713bbeb06a916b1a9d2d2af496584991c6eb6708ea59c4
+/assets/images/jbdrawer-result.svg 66b72872b9ed8d722b6e902ec2d383eb49cabd0d4dff56b9444acd311e8d76a3
+/assets/images/makyo-play-image.png d7a8f0406fd7c5e454614caf87ef30684747d2ca71c82629bb592a7dbd0c7404
+/assets/images/makyo-thumbnail.jpg f3722a31f753cd6cd4a43805b32b25e92f3043fa5e1dfd4a880d29d39fc55026
+/assets/images/minipomo-window-capture.png 4d0b8ebf460655946320d77d6291d4827d3307e8f1b010060e9ea37507a34bda
+/assets/images/simplechat-logic.svg d04b8b7551027cbb6e954bcbf4dbdd804908f55c804bc7c026f9c52d2359ccea
+/assets/images/sstimer-window-capture.jpg ebb7a1a578b84183e3ec60c8e2ea5680d23062cd482ebed14ec5a6837047006d
+/assets/images/time-signal-thumbnail.jpg 077e6760cc77146fd5b748d1e759dd88f853345166cada13946a6df026b8b711
+/assets/images/tuiyomi-thmbnail.jpg ce1768f62a95fbde29c2180725106590e72756d94bf27802d9260da71feaed61
+/assets/images/uma-architecture.svg 13a8386ee3727a88d91c7aa436fbc01001bf18c2a583b42bdc14a7acee770d3c
+/assets/images/uma-screenshot.png 6be1a73099eeb2dc38d553c0080c6f0468ad15c36a6d17710b5be4f2f63276b6

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>appblue</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0}img{max-width:100%;display:block}
+body{background:#f5f6f8;color:#1c2024;font:15px/1.8 "IBM Plex Sans JP",sans-serif}
+header{background:#1565C0;color:#fff}
+.hw{max-width:1080px;margin:0 auto;padding:44px 24px 40px}
+.name{font-weight:700;margin:0 0 20px;font-size:16px}
+h1{font-size:clamp(22px,3vw,32px);font-weight:500;line-height:1.6;margin:0 0 12px;max-width:22em}
+.me{margin:0;opacity:.9} .me a{color:#fff}
+.w{max-width:1080px;margin:0 auto;padding:40px 24px 64px}
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:48px}
+.win{background:#fff;border:1px solid #d5d9de;border-radius:4px;overflow:hidden}
+.bar{background:#1565C0;color:#fff;font-size:12px;padding:4px 10px}
+.shot{position:relative;height:180px;background:#eef0f3;overflow:visible}
+.shot img:first-child{width:100%;height:100%;object-fit:cover;object-position:top}
+.pet{position:absolute;right:8px;bottom:-18px;height:84px;width:auto}
+.txt{padding:24px 16px 16px} .txt p{margin:0 0 12px;font-size:14px}
+.note{display:block;font-size:12px;color:#6b737b;margin:-8px 0 10px}
+.btn{display:inline-block;background:#1565C0;color:#fff;border-radius:4px;padding:6px 14px;font-size:13px;font-weight:500;text-decoration:none}
+h2{font-size:14px;font-weight:700;margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #d5d9de;border-radius:4px}
+li{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:12px 16px;border-bottom:1px solid #e6e9ec;font-size:14px} li:last-child{border:0}
+li a{color:#1565C0;font-weight:500} li span{color:#5d656d}
+footer{font-size:13px;color:#6b737b;margin-top:48px} footer a{color:inherit}
+@media(max-width:900px){.wins{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wins{grid-template-columns:1fr}li{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="hw"><p class="name">tapoh</p><h1>時刻を声で知らせるアプリや、ビーバーになって読み合う対戦ゲームを作っている。</h1>
+<p class="me"><a href="#">X</a> ・ <a href="#">YouTube</a> ・ <a href="#">GitHub</a> ・ <a href="#">BOOTH</a></p></div></header>
+<div class="w"><div class="wins"><article class="win"><div class="bar"><span>鳩時計時報</span></div>
+<div class="shot"><img src="img2/hato-ui.png" alt=""><img class="pet" src="img2/hato.png" alt=""></div>
+<div class="txt"><p>毎時、つくよみちゃんたちが時刻を読み上げる。声は 36 種類から選べる。</p><a class="btn" href="#">Microsoft Store で入手</a></div></article><article class="win"><div class="bar"><span>マキョウ</span></div>
+<div class="shot"><img src="img2/makyo-charge.png" alt=""><img class="pet" src="img2/beaver.png" alt=""></div>
+<div class="txt"><p>ビーバーになり、2〜4 人で同時にコマンドを選ぶ。最後まで残った人が勝つ。</p><a class="btn" href="#">ブラウザで遊ぶ</a></div></article><article class="win"><div class="bar"><span>sstimer</span></div>
+<div class="shot"><img src="img2/sstimer-ui.jpg" alt=""><img class="pet" src="img2/chick.png" alt=""></div>
+<div class="txt"><p>スライダーを引くと、時間の設定と開始が同時に済むタイマー。</p><a class="btn" href="#">BOOTH で入手</a></div></article><article class="win"><div class="bar"><span>ついよみ</span></div>
+<div class="shot"><img src="img2/tuiyomi-ui.jpg" alt=""><img class="pet" src="img2/tuiyomi-bird.png" alt=""></div>
+<div class="txt"><p>タイムラインを、音声合成ソフトの声で読み上げる。</p><span class="note">現在は利用できない</span><a class="btn" href="#">BOOTH を見る</a></div></article><article class="win"><div class="bar"><span>ミニポモ</span></div>
+<div class="shot"><img src="img2/minipomo-ui.jpg" alt=""></div>
+<div class="txt"><p>作業と休憩の区切りを、声で知らせるポモドーロタイマー。</p><a class="btn" href="#">BOOTH で入手</a></div></article></div><h2>研究・動画・ライブラリ</h2><ul><li><a href="#">ゾンビvsずんだもん</a><span>ずんだもんの球がゾンビの球から逃げる、2D の物理シミュレーション。</span></li><li><a href="#">ずんだもん大戦争</a><span>ずんだもんの球が戦う、2D の物理シミュレーション。</span></li><li><a href="#">競馬の勝率予測</a><span>走破タイムの分布を予測し、各馬の勝率を計算する。</span></li><li><a href="#">手書き風に描く AI</a><span>ペイントソフトの操作を強化学習で習得し、画像を一筆で描き直す。</span></li><li><a href="#">vvcore</a><span>VOICEVOX CORE を Rust から呼び出すライブラリ。</span></li></ul>
+<footer><a href="#">Tea / Simulation</a>(アプリと映像の活動) © tapoh</footer></div></body></html>

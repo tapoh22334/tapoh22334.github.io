@@ -1,0 +1,34 @@
+order: 9
+path: /oss/
+title: vvcore
+kind: ライブラリ
+one: { text: Rust から VOICEVOX の音声合成を呼び出す、非公式のライブラリ, source: "vvcore.md#何をするものか" }
+lede: { text: Rust から VOICEVOX CORE(VOICEVOX の音声合成を担うライブラリ)を呼び出すための、非公式のライブラリです。, source: "vvcore.md#何をするものか" }
+status: { value: available, source: "vvcore.md#何をするものか" }
+get:
+  - { label: crates.io で見る, href: "https://crates.io/crates/vvcore", env: Rust・MIT, source: "vvcore.md#何をするものか" }
+intro:
+  - { text: 初期化と解放を Rust の型で包み、高い水準の API で VOICEVOX CORE を呼び出せるようにします。低い水準の API で、VOICEVOX CORE の関数を直接呼び出すこともできます。, source: "vvcore.md#何をするものか" }
+media:
+  type: code
+  code: |
+    use std::io::Write;
+    use vvcore::*;
+
+    fn main() {
+        let dir = std::ffi::CString::new("open_jtalk_dic_utf_8-1.11").unwrap();
+        let vvc = VoicevoxCore::new_from_options(AccelerationMode::Auto, 0, true, dir.as_c_str()).unwrap();
+
+        let text: &str = "こんにちは";
+        let speaker: u32 = 1;
+        let wav = vvc.tts_simple(text, speaker).unwrap();
+
+        let mut file = std::fs::File::create("audio.wav").unwrap();
+        file.write_all(&wav.as_slice()).unwrap();
+    }
+  caption: { text: README の例。文字列「こんにちは」から WAV を作り、audio.wav に書き出します。, source: "vvcore.md#何をするものか" }
+sections:
+  - { h2: 使うときの注意 }
+  - { p: テストは単一のスレッドでしか実行できません。, source: "vvcore.md#面白いところ" }
+repo: { href: "https://github.com/tapoh22334/voicevox-core-rs", source: "vvcore.md#名前と表記の確認" }
+og: /og/site.png

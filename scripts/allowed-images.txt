@@ -1,0 +1,37 @@
+# ページと共有のカードが参照してよい画像(GATE-ci-own-art、REQ-001-022)。
+# 入れてよいのは、作者の手描きの絵・作品の実画面・記事の図だけである。
+# ずんだもんの画像と Makyo の爆発の絵(makyo-thumbnail.jpg・makyo-5.png・makyo-7.png)は入れない。
+# 画像を足すときは、ここに 1 行足す。
+
+# 作者の手描きの絵(絵の列。DESIGN.md の「絵の素材」)
+/img/hato.png
+/img/beaver.png
+/img/chick.png
+/img/tuiyomi-bird.png
+
+# 共有のカード(上の 4 匹から scripts/make-og.sh で作る)
+/og/site.png
+/og/hato.png
+/og/beaver.png
+/og/chick.png
+/og/tuiyomi-bird.png
+
+# 作品の実画面
+/img/hatodokei-ui.png
+/img/makyo-play-top.png
+/img/sstimer-ui.jpg
+/img/tuiyomi-ui.jpg
+/img/minipomo-ui.png
+
+# 記事の図(/uma/・/jbdrawer/ の既存の図。概要の図は写真を外した版)
+/assets/images/uma-screenshot.png
+/assets/images/uma-architecture.svg
+/assets/images/jbdrawer-result.svg
+/assets/images/jbdrawer-logic.svg
+/assets/images/jbdrawer-architecture.svg
+/img/jbdrawer-abstract-no-photo.svg
+
+# favicon(作者の鳩の絵)
+/assets/icon/favicon-32x32.png
+/assets/icon/favicon-16x16.png
+/assets/icon/apple-touch-icon.png

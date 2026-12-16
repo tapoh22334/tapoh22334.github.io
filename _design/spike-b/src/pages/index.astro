@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import { works, social } from "../data/works";
+import Card from "../components/Card.astro";
+const featured = works.filter((w) => w.featured);
+---
+<Base>
+  <main class="wrap">
+    <section class="hero">
+      <img class="avatar" src="/images/bio.jpg" alt="">
+      <div>
+        <h1>tapoh</h1>
+        <p>机の上で使う小さなアプリと、ブラウザで遊べるゲームを作っている。</p>
+        <div class="social">{social.map((s) => <a href={s.url}>{s.label}</a>)}</div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>注目の作品</h2><a href="/works/">すべての作品 →</a></div>
+      <div class="cards">
+        {featured.map((w) => <Card w={w} />)}
+      </div>
+    </section>
+  </main>
+</Base>

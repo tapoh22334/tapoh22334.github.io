@@ -1,0 +1,11 @@
+[
+ {"slug":"hatodokei","title":"鳩時計時報","kind":"使う","featured":true,"one":"一時間ごとに、つくよみちゃんたちが時刻を読み上げる時報アプリ。","image":"time-signal-thumbnail.jpg","label":"Microsoft Store で入手","short":"入手","url":"https://www.microsoft.com/store/apps/9N65C3J2BSMD","tags":["Windows","Mac","Rust","Tauri"]},
+ {"slug":"tuiyomi","title":"ついよみ","kind":"使う","featured":true,"one":"タイムラインを音声合成で読み上げる。作業中の BGM 代わりに。","image":"tuiyomi-thmbnail.jpg","label":"BOOTH で入手","short":"入手","url":"https://tapoh.booth.pm/items/4503494","tags":["Windows","Rust","Tauri"]},
+ {"slug":"minipomo","title":"minipomo","kind":"使う","one":"常に最前面に出ている、小さなポモドーロタイマー。","image":"minipomo-window-capture.png","label":"BOOTH で入手","short":"入手","url":"https://tapoh.booth.pm/items/4253271","tags":["Windows"]},
+ {"slug":"sstimer","title":"sstimer","kind":"使う","one":"スライダーを引くと、時間の設定と開始が同時に済むタイマー。","image":"sstimer-window-capture.jpg","label":"BOOTH で入手","short":"入手","url":"https://tapoh.booth.pm/items/4374429","tags":["Windows"]},
+ {"slug":"makyo","title":"Makyo","kind":"遊ぶ","featured":true,"one":"伝説のニンジンを奪い合う、4 人対戦のターン制バトルロイヤル。","image":"makyo-thumbnail.jpg","label":"ブラウザで遊ぶ","short":"遊ぶ","url":"https://makyo.tapoh.net","tags":["Go","Next.js","WebSocket"]},
+ {"slug":"uma","title":"競馬の勝率予測","kind":"見る・読む","one":"走破タイムの分布を予測し、そこから各馬の勝率を計算する。","image":"uma-screenshot.png","label":"読む","short":"読む","url":"/uma/","tags":["Python","Keras"]},
+ {"slug":"jbdrawer","title":"手書き風に描く AI","kind":"見る・読む","one":"ペイントソフトの操作を強化学習で覚え、画像を一筆で描き直す。","image":"jbdrawer-result.svg","label":"読む","short":"読む","url":"/jbdrawer/","tags":["PyTorch","DQN"]},
+ {"slug":"marble","title":"マーブルランと物理シミュレーション","kind":"見る・読む","one":"Bevy と Rapier で作った物理の実験。","image":"","label":"見る","short":"見る","url":"/game/","tags":["Rust","Bevy"]},
+ {"slug":"vvcore","title":"vvcore","kind":"見る・読む","one":"VOICEVOX CORE を Rust から呼び出すための非公式のラッパー。","image":"","label":"見る","short":"見る","url":"https://crates.io/crates/vvcore","tags":["Rust","OSS"]}
+]

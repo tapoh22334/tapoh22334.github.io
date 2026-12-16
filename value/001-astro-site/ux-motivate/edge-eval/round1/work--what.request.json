@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "work",
+    "target": "what"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "work",
+      "question": "これは何の作品か",
+      "new_thing": null
+    }
+  ],
+  "source_node": {
+    "label": "作品のページに着く",
+    "metadata": {
+      "kind": "entry",
+      "question": "これは何の作品か"
+    }
+  },
+  "target_node": {
+    "label": "作品が何をするかを知る",
+    "metadata": {
+      "kind": "attribute",
+      "question": "これは何をするものか",
+      "new_thing": "作品が何をするかの 1 文と、実際の画面"
+    }
+  },
+  "must_know": [],
+  "must_feel": [
+    "探していた作品だと確かめたい"
+  ],
+  "carrier": [
+    {
+      "type": "text",
+      "draft": "題・種類の印・1 文"
+    },
+    {
+      "type": "image",
+      "ref": "assets/images/(作品ごとの実画面)"
+    }
+  ]
+}

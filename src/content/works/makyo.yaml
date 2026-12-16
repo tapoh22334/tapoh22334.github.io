@@ -1,0 +1,26 @@
+order: 2
+path: /online-game/
+title: マキョウ
+kind: ゲーム
+one: { text: ビーバーになり、2〜4 人が同時にコマンドを選んで読み合う対戦ゲーム, source: "makyo.md#何をするものか" }
+lede: { text: ビーバーになり、2〜4 人が同時にコマンドを選んで読み合う対戦ゲームです。最後まで生き残った人が勝ちます。, source: "makyo.md#何をするものか" }
+status: { value: available, source: "makyo.md#公開の状態(2026-12-15 に確認)" }
+get:
+  - { label: ブラウザで遊ぶ, href: "https://makyo.tapoh.net", env: 登録不要・無料・2〜4 人・1 回 5 分ほど, source: "makyo.md#何をするものか" }
+media:
+  type: image
+  src: /img/makyo-play-top.png
+  width: 826
+  height: 612
+  alt: マキョウの対戦の画面の上半分。4 人の情報を並べた横長の表示と、ビーバーのいる 2 つのエリア
+  caption: { text: 上に 4 人の体力(HP)とエナジー(EN)、下に盤面のエリアがあります。, source: "makyo.md#実際の画面" }
+sections:
+  - { p: ゲームのトップページにある物語は、次の文で始まります。「西暦200X年、世界は森に包まれた。文明は崩壊し知恵を持ったビーバーたちだけが生き残った。そんな彼らの唯一の希望、それが伝説のニンジン。」, source: "makyo.md#面白いところ" }
+  - { h2: 遊び方 }
+  - ol:
+      - ルームを作ります。
+      - ほかの人は、招待のリンクかルームの番号で入ります。
+      - 毎ターン、移動と、チャージ(エナジーを 1 ためる)・攻撃・防御のコマンドを選びます。選べる時間には制限があります。
+      - 全員のコマンドが同時に処理され、結果が演出で流れます。
+    source: "makyo.md#何をするものか"
+og: /og/beaver.png

@@ -1,0 +1,40 @@
+---
+// トップ:絵の列 → 自己紹介 → SNS の文 → 作品の一覧(ux-motivate/design.md の結論)。
+import Base from "../layouts/Base.astro";
+import SnsSentence from "../components/SnsSentence.astro";
+import { allWorks } from "../lib/works";
+
+const works = await allWorks();
+const pathOf = (slug: string) => works.find((w) => w.id === slug)!.data.path;
+
+// 絵の列の 4 匹(作者の手描き。DESIGN.md の「絵の素材」)。絵は alt="" で、リンクの名前は作品名が受け持つ
+const cast = [
+  { slug: "hatodokei", title: "鳩時計時報", src: "/img/hato.png", w: 374, h: 320 },
+  { slug: "makyo", title: "マキョウ", src: "/img/beaver.png", w: 270, h: 320 },
+  { slug: "sstimer", title: "sstimer", src: "/img/chick.png", w: 275, h: 320 },
+  { slug: "tuiyomi", title: "ついよみ", src: "/img/tuiyomi-bird.png", w: 257, h: 320 },
+];
+const intro = "tapoh は、身近な道具や遊びに、ひとつ仕掛けを入れたものを作っています。";
+---
+<Base title="tapoh" description={intro} og="/og/site.png">
+  <div class="stage">
+    {cast.map((c) => (
+      <a class="fig" href={pathOf(c.slug)}><img src={c.src} alt="" width={c.w} height={c.h} /><span>{c.title}</span></a>
+    ))}
+  </div>
+  <section class="intro measure">
+    <p>{intro}</p>
+    <SnsSentence />
+  </section>
+  <section class="works" id="works">
+    <h2 class="heading">作品</h2>
+    <ul class="list">
+      {works.map(({ data: w }) => (
+        <li>
+          <p class="name"><a href={w.path}>{w.title}</a><span class="kind">{w.kind}</span>{w.status.value === "unavailable" && <span class="state">現在は利用できない</span>}</p>
+          <p class="one">{w.one.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

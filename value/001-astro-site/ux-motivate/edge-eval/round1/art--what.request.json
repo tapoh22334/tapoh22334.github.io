@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "art",
+    "target": "what"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "top",
+      "question": "何を作る人のサイトか",
+      "new_thing": null
+    },
+    {
+      "id": "art",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    }
+  ],
+  "source_node": {
+    "label": "絵の列を見る",
+    "metadata": {
+      "kind": "attribute",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    }
+  },
+  "target_node": {
+    "label": "作品が何をするかを知る",
+    "metadata": {
+      "kind": "attribute",
+      "question": "これは何をするものか",
+      "new_thing": "作品が何をするかの 1 文と、実際の画面"
+    }
+  },
+  "must_know": [],
+  "must_feel": [
+    "絵の 1 匹が何の作品かを確かめたい"
+  ],
+  "carrier": [
+    {
+      "type": "interaction",
+      "draft": "絵と作品名をまとめて 1 つのリンクにし、作品のページを開く"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tapoh の作品の確認</title>
+<style>
+/* VOICE work: 確認のための台帳。作品の実物が主役で、ページは黙る
+   IDEA 作品ごとの調書を綴じたファイル。各ページに実物の写真と、確かめた事実と、要確認の付箋
+   PICTURE 各作品の実際の画面と絵
+   COLOUR and TYPE 白と墨。要確認の付箋だけ黄。端末のゴシック体
+   LAYOUT 上に作品を通して分かったこと、下に作品ごとの段(画像と事実を左右に、600px 未満は縦)、最後に回答欄 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131518);--ink:light-dark(#1d2228,#e4e7eb);--muted:light-dark(#5c6670,#9aa3ad);--line:light-dark(#d9dee3,#2e343b);--note:light-dark(#fff4c2,#3a3216);--noteink:light-dark(#4a3b00,#f3dd8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(24px,3.2vw,32px);line-height:1.35;margin:0 0 12px;font-feature-settings:"palt"}
+h2{font-size:22px;margin:0 0 4px;font-feature-settings:"palt"}
+h3{font-size:15px;margin:14px 0 4px}
+p{margin:0 0 10px}
+ul{margin:0 0 8px;padding-left:1.2em}
+li{margin:2px 0}
+.lead{max-width:48em}
+.muted{color:var(--muted);font-size:14px}
+.cross{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:20px}
+.cross div{border-top:1px solid var(--line);padding-top:10px}
+.cross b{display:block}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px;font-size:15px}
+.toc a{color:var(--ink)}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;border-top:1px solid var(--line);padding-block:32px}
+.pics{display:grid;gap:10px;align-content:start}
+.pics.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pics img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:#fff}
+.noimg{border:1px dashed var(--line);border-radius:4px;padding:28px;color:var(--muted);text-align:center}
+.kind{font-size:14px;color:var(--muted)}
+.ask{background:var(--note);color:var(--noteink);border-radius:4px;padding:10px 14px;margin-top:12px}
+.ask b{display:block}
+.answer{display:grid;gap:14px}
+label{display:block;font-weight:700;margin-bottom:4px}
+textarea{width:100%;font:inherit;font-size:16px;min-height:64px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.out{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.copy{font:inherit;font-size:15px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#f4f6f8,#1b1f24);border-radius:6px;padding:12px;margin:12px 0 0;font-size:14px}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+@media(max-width:700px){.work,.cross{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>tapoh の 9 作品を一つずつ確かめた結果</h1>
+    <p class="lead">リポジトリ・ストアや BOOTH のページ・ゲーム・記事・現在のサイトの作品ページを見て、作品ごとに事実をまとめました。間違いや足りない点を直してください。黄色の欄は、あなたにしか答えられない点です。答えはページの最後の回答欄に書けます。</p>
+    <div class="cross">
+      <div><b>声のキャラクターが作品に共通している</b>鳩時計時報・minipomo・sstimer はつくよみちゃんなどの合成音声で知らせます。ついよみは音声合成でタイムラインを読み、vvcore は VOICEVOX を Rust から呼び出すライブラリで、マーブルランの動画の中心となるキャラクターはずんだもんです。</div>
+      <div><b>アプリの絵は同じ描き方の鳥と物</b>鳩(鳩時計時報)、紫の鳥(ついよみ)、ひよこ(sstimer)、トマト(minipomo)が、太い黒の輪郭と塗りむらのある塗りで描かれています。誰が描いたかは、どこにも書かれていません。</div>
+      <div><b>アプリの画面は標準の部品と青</b>鳩時計時報の設定画面は、青の帯と青のスライダーの標準的な部品でできています。サイトの差し色を青にすると、アプリの画面と色がそろいます。</div>
+      <div><b>停止している作品がある</b>ついよみは BOOTH に「現在利用不可」とあります。Makyo は 2026-12-07 の時点で makyo.tapoh.net に接続できず、nuc11 でゲームのコンテナが稼働していません。競馬の勝率予測は 2021 年、vvcore は 2023 年から更新がありません。</div>
+    </div>
+    <nav class="toc" aria-label="作品">
+      <a href="#hatodokei">鳩時計時報</a><a href="#tuiyomi">ついよみ</a><a href="#minipomo">ミニポモ</a><a href="#sstimer">sstimer</a><a href="#makyo">Makyo</a><a href="#uma">競馬の勝率予測</a><a href="#jbdrawer">手書き風に描く AI</a><a href="#marble">マーブルラン</a><a href="#vvcore">vvcore</a>
+    </nav>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+
+    <section class="work" id="hatodokei">
+      <div class="pics two"><img src="img/hatodokei-booth-1.jpg" alt="鳩時計時報の鳩の絵"><img src="img/hatodokei-ui-1.jpg" alt="鳩時計時報の設定画面"></div>
+      <div>
+        <span class="kind">使う · Windows / macOS · 無料(300 円のカンパ版あり)</span>
+        <h2>鳩時計時報</h2>
+        <ul>
+          <li>一時間ごとに、合成音声で時刻を読み上げる時報アプリです。README の冒頭は「シンプルな時報アプリ」です。</li>
+          <li>声は 36 種あり、時刻ごとに別の声を割り当てられます。既定はつくよみちゃんです。特定の時刻だけ鳴らさない、自分の音声ファイルを使う、といった機能があります。</li>
+          <li>絵は、時計の前で口を開けて音符を鳴らす鳩です。リポジトリは 2026-12-03 まで更新されています。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <ul>
+          <li>サムネイルの「シンプル時報」は絵の題字で、製品名は鳩時計時報です。Microsoft Store だけ「鳩時計時報2」です。</li>
+          <li>BOOTH に無料の macOS 版があることに、現在のサイトは記載していません。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="tuiyomi">
+      <div class="pics two"><img src="img/tuiyomi-booth-1.jpg" alt="ついよみの鳥の絵"><img src="img/tuiyomi-booth-2.jpg" alt="ついよみの画面"></div>
+      <div>
+        <span class="kind">使う · Windows(macOS は試験中) · 無料(300 円のカンパ版あり)</span>
+        <h2>ついよみ</h2>
+        <ul>
+          <li>Twitter のタイムラインを、利用者が持つ音声合成ソフト(VOICEVOX など 5 種)で読み上げるアプリです。リポジトリ名は twradio です。</li>
+          <li>絵は、口を大きく開けて歌う紫の鳥です。鳩時計時報の鳩と同じ描き方です。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <ul>
+          <li>BOOTH のページ冒頭に「現在利用不可です」とあります。現在のサイトは記載していません。</li>
+          <li>現在のサイトの「作業用BGMにどうぞ」は、BOOTH にも README にもありません。</li>
+        </ul>
+        <div class="ask"><b>確認したいこと</b>使えなくなった作品として残しますか、それとも載せませんか。</div>
+      </div>
+    </section>
+
+    <section class="work" id="minipomo">
+      <div class="pics two"><img src="img/minipomo-booth-1.jpg" alt="ミニポモの紹介画像"><img src="img/minipomo-booth-2.jpg" alt="ミニポモの画面"></div>
+      <div>
+        <span class="kind">使う · Windows · 無料(300 円のカンパ版あり)</span>
+        <h2>ミニポモ(minipomo)</h2>
+        <ul>
+          <li>常に最前面に表示される、細いウィンドウのポモドーロタイマーです。作業 25 分・休憩 5 分・長い休憩 20 分が 3 つのボタンになっています。</li>
+          <li>終了を合成音声(つくよみちゃん・ずんだもんなど)で知らせられます。絵はトマトです。紹介画像の文言は「一番シンプルなポモドーロタイマー」です。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <ul>
+          <li>BOOTH の題は「ミニポモ」です。現在のサイトは「minipomo」と英字で書いています。</li>
+          <li>設定画面に「Forcus」という綴りの誤りがあります(Focus の誤り)。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="sstimer">
+      <div class="pics two"><img src="img/sstimer-booth-1.jpg" alt="sstimer の紹介画像"><img src="img/sstimer-booth-2.jpg" alt="sstimer の画面"></div>
+      <div>
+        <span class="kind">使う · Windows · 無料(300 円のカンパ版あり)</span>
+        <h2>sstimer</h2>
+        <ul>
+          <li>縦のスライダーをドラッグすると、時間の設定と開始が一度の操作でできるタイマーです。BOOTH はダイヤルタイマーにたとえています。名前は simple slider timer の略です。</li>
+          <li>絵は、ストップウォッチの前のひよこです。黄緑の地に「一番シンプルなタイマー」と書かれています。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <p>ありません。説明は BOOTH の文と一致します。</p>
+      </div>
+    </section>
+
+    <section class="work" id="makyo">
+      <div class="pics two"><img src="img/makyo-1.jpg" alt="Makyo のサムネイル"><img src="img/makyo-3.jpg" alt="Makyo のゲーム画面"></div>
+      <div>
+        <span class="kind">遊ぶ · ブラウザ · 無料・ログイン不要・1 試合 5 分ほど</span>
+        <h2>Makyo</h2>
+        <ul>
+          <li>2〜4 人のビーバーが、4 つのエリアに分かれて戦います。毎ターン全員が同時に、移動と、チャージ・攻撃・防御を選び、まとめて処理されます。最後まで生き残った人が勝ちです。公開文の文言は「読み合いが熱い!」です。</li>
+          <li>攻撃は、3 ターン後に爆発する爆弾、別のエリアへ殴り飛ばすパンチ、指定したエリアへのミサイルです。ニンジンはエリアを移動するアイテムで、同じエリアの全員の体力を回復します。</li>
+          <li>サムネイルの赤い球は、導火線に火の付いた爆弾です。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <ul>
+          <li>「伝説のニンジンを奪い合う」は、ゲームの目的としては正しくありません。目的は生き残ることです。</li>
+          <li>現在のサイトのリンク先は古い URL です。現在は makyo.tapoh.net です。</li>
+        </ul>
+        <div class="ask"><b>確認したいこと</b>公開文に「AI 生成イラスト使用」とあります。ビーバーやほかの絵のうち、どれが手描きで、どれが AI 生成ですか。また、makyo.tapoh.net が停止しているのは意図したものですか。</div>
+      </div>
+    </section>
+
+    <section class="work" id="uma">
+      <div class="pics"><img src="img/uma-1.jpg" alt="競馬の勝率予測の画面"></div>
+      <div>
+        <span class="kind">読む · 記事 · 2021 年まで開発</span>
+        <h2>競馬の勝率予測</h2>
+        <ul>
+          <li>機械学習で各馬の走破タイムの分布を求め、分布から勝率を計算します。分布を求めるため勝率を計算できる、という一点を現在のサイトが強調しています。</li>
+          <li>掲載できる図は、1 レースの馬の勝率と、走破タイムの分布の曲線を重ねた図です。</li>
+        </ul>
+        <h3>現在のサイトと違う点</h3>
+        <ul>
+          <li>技術の欄に LightGBM がありません。リポジトリでは LightGBM の学習も使っています。</li>
+          <li>サイトの題は「UMA」だけで、作品名はありません。</li>
+        </ul>
+        <div class="ask"><b>確認したいこと</b>作品名を何と呼びますか。図には実在の競走馬の名前が出ていますが、そのまま載せてよいですか。</div>
+      </div>
+    </section>
+
+    <section class="work" id="jbdrawer">
+      <div class="pics two"><img src="img/jbdrawer-5.jpg" alt="2026 年版の描画結果"><img src="img/jbdrawer-8.jpg" alt="描いた順に色が変わる軌跡の図"></div>
+      <div>
+        <span class="kind">読む · 研究 · 2023 年に開発、2026-11 に再開</span>
+        <h2>手書き風に描く AI(jbdrawer)</h2>
+        <ul>
+          <li>現在のサイトは 2023 年版で、Deep Q-Network でペイントソフトの操作を学習する、と書いています。冒頭の「写真から落書き」の図は、サイト自身が「図はイメージ」としています。</li>
+          <li>2026-11 に研究を再開しています。円・四角・星・渦巻きなど未知の 18 図形のうち、約 15 図形を判別できる絵に描けます。労力の重みを上げると、手数と筆の上げ下ろしが減り、音符の玉や稲妻のジグザグを省きます。</li>
+          <li>左の画像は 2026 年版の結果、右は描いた順に青から赤へ色が変わる軌跡の図です。現在のサイトの結果図より、はるかに分かりやすい見た目です。</li>
+        </ul>
+        <div class="ask"><b>確認したいこと</b>リポジトリは非公開です。2026 年の研究の結果をサイトに載せてよいですか。</div>
+      </div>
+    </section>
+
+    <section class="work" id="marble">
+      <div class="pics two"><img src="img/marble-1.jpg" alt="マーブルランの動画の場面"><img src="img/marble-2.jpg" alt="マーブルランの動画のサムネイル"></div>
+      <div>
+        <span class="kind">見る · YouTube の動画 2 本 · Rust・Bevy・Rapier</span>
+        <h2>マーブルラン(ずんだもんとゾンビ)</h2>
+        <ul>
+          <li>現在のサイトの「マーブルラン」と「シミュレーション」は、同じ系列の 2 本の動画です。「ゾンビvsずんだもん」と「ずんだもん大戦争」です。</li>
+          <li>ずんだもんの絵を球にして、ゾンビの球と物理シミュレーションで戦わせます。大砲・壊せる壁・分裂や転送のゲートがあります。ソースは公開リポジトリ zunkoro とみられます。</li>
+        </ul>
+        <div class="ask"><b>確認したいこと</b>zunkoro がこの動画のソースで合っていますか。ずんだもんの画像をサイトに載せてよいですか。</div>
+      </div>
+    </section>
+
+    <section class="work" id="vvcore">
+      <div class="pics"><div class="noimg">掲載できる画像はありません。README とコードだけです。</div></div>
+      <div>
+        <span class="kind">開発者向け · Rust のライブラリ · 2023 年</span>
+        <h2>vvcore</h2>
+        <ul>
+          <li>VOICEVOX CORE を Rust から呼び出すための、非公式のライブラリです。初期化と解放を自動にした高水準の API と、FFI を直接呼び出す低水準の API があります。</li>
+          <li>crates.io のダウンロード数は合計 5,709 です(2026-12-07 時点。CI などの取得も含みます)。</li>
+          <li>GitHub のリポジトリ名は voicevox-core-rs で、ライブラリ名と違います。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap">
+    <h2>回答</h2>
+    <p class="muted">分かる項目だけで構いません。下のボタンで回答をコピーし、会話に貼り付けてください。</p>
+    <div class="answer">
+      <div><label for="a-art">アプリの絵(鳩・紫の鳥・ひよこ・トマト)は誰が描きましたか</label><textarea id="a-art"></textarea></div>
+      <div><label for="a-makyo">Makyo の絵の手描きと AI 生成の区別、サイトが停止していること</label><textarea id="a-makyo"></textarea></div>
+      <div><label for="a-tuiyomi">ついよみを残すか</label><textarea id="a-tuiyomi"></textarea></div>
+      <div><label for="a-uma">競馬の作品名と、馬名入りの図</label><textarea id="a-uma"></textarea></div>
+      <div><label for="a-jb">手書き風に描く AI の 2026 年の結果を載せるか</label><textarea id="a-jb"></textarea></div>
+      <div><label for="a-marble">マーブルランのソースと、ずんだもんの画像</label><textarea id="a-marble"></textarea></div>
+      <div><label for="a-fix">そのほかの訂正</label><textarea id="a-fix"></textarea></div>
+    </div>
+    <div class="out"><button class="copy" id="copy">回答をコピー</button><span class="muted" id="copied"></span></div>
+    <pre id="text"></pre>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">作品ごとの記録の全文は tapoh22334.github.io の _design/works/ にあります。判断の記録は issue #5(https://github.com/tapoh22334/tapoh22334.github.io/issues/5)に残します。</div>
+</footer>
+
+<script>
+{
+  const fields = [...document.querySelectorAll(".answer textarea")];
+  const out = document.getElementById("text");
+  const build = () => {
+    out.textContent = fields.filter((t) => t.value.trim()).map((t) => `${document.querySelector(`label[for=${t.id}]`).textContent}\n${t.value.trim()}`).join("\n\n") || "(まだ何も書かれていません)";
+  };
+  for (const t of fields) t.addEventListener("input", build);
+  document.getElementById("copy").addEventListener("click", async () => {
+    const m = document.getElementById("copied");
+    try { await navigator.clipboard.writeText(out.textContent); m.textContent = "コピーしました"; }
+    catch { m.textContent = "コピーできませんでした。下の文を選んでコピーしてください"; }
+  });
+  build();
+}
+</script>
+</body>
+</html>

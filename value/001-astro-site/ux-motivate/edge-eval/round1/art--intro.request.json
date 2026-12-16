@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "art",
+    "target": "intro"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "top",
+      "question": "何を作る人のサイトか",
+      "new_thing": null
+    },
+    {
+      "id": "art",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    }
+  ],
+  "source_node": {
+    "label": "絵の列を見る",
+    "metadata": {
+      "kind": "attribute",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    }
+  },
+  "target_node": {
+    "label": "自己紹介を読む",
+    "metadata": {
+      "kind": "consequence",
+      "question": "この人は何をどのくらい作っているのか",
+      "new_thing": "Windows のアプリ・ブラウザのゲーム・物理の動画・機械学習の研究を、一人で作り続けていること"
+    }
+  },
+  "must_know": [
+    "絵がそれぞれ作品を表していること"
+  ],
+  "must_feel": [],
+  "carrier": [
+    {
+      "type": "text",
+      "draft": "絵の列の直下の 1 文。「Windows のアプリ、ブラウザのゲーム、物理シミュレーションの動画、機械学習の研究を作っている。」"
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+/*
+ * tapoh.net の全体の CSS。値の正本は value/001-astro-site/DESIGN.md である。
+ * 前半は value/001-astro-site/ui-samples/tokens.css を変数の名前のまま移したもので、
+ * 末尾の「構築の段で足した部品」だけがこのファイルで足したものである。
+ */
+:root {
+  /* 色 */
+  --c-surface: #f8f9fd;      /* 地。oklch(0.983 0.005 272)。ついよみの鳥の影の青と同じ色相の、わずかに冷たい白 */
+  --c-ink: #1d2125;          /* 本文の色。地で 15.4:1 */
+  --c-muted: #5a6169;        /* 灰色。補う情報。地で 5.96:1 */
+  --c-accent: #4c5ca7;       /* 差し色。oklch(0.50 0.12 272)。地で 5.88:1。文の中で行き先を言うリンクだけ */
+  --c-ground: #252524;       /* 地面の線。作者の絵の輪郭の色 */
+  --c-underline: #8b9097;    /* 本文の色と灰色のリンクの下線。地で 3.05:1 */
+  --c-underline-accent: #838ec3; /* 差し色のリンクの下線。地で 3.01:1 */
+
+  /* 書体 */
+  --font-text: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* 文字の段(1024px 以上)。隣り合う段の比は 1.25 以上 */
+  --fs-title: 34px;
+  --fs-heading: 22px;
+  --fs-body: 17.5px;
+  --fs-small: 14px;
+  --lh-title: 1.45;
+  --lh-heading: 1.5;
+  --lh-body: 1.85;
+  --lh-small: 1.7;
+  --measure: 40em;           /* 本文の 1 行。全角で約 40 字 */
+
+  /* 余白の 4 段 */
+  --sp-row: 4px;             /* 行の内 */
+  --sp-group: 16px;          /* まとまりの内 */
+  --sp-between: 40px;        /* まとまりの間 */
+  --sp-section: 72px;        /* 節の間 */
+
+  /* 幅 */
+  --content-max: 1040px;     /* 内容の最大幅。全ページで同じ */
+  --gutter: 48px;            /* 左右の余白 */
+
+  /* 絵の列 */
+  --art-h: clamp(72px, 21vw, 160px);
+  --ground-w: 2.5px;
+}
+
+@media (max-width: 1023px) {
+  :root { --gutter: 40px; --sp-section: 64px; }
+}
+@media (max-width: 1023px) {
+  :root { --fs-title: 28px; }
+}
+@media (max-width: 599px) {
+  :root {
+    --fs-title: 26.5px; --fs-heading: 21px; --fs-body: 16.5px; --fs-small: 13px;
+    --sp-group: 12px; --sp-between: 32px; --sp-section: 56px;
+    --gutter: 20px; --ground-w: 2px;
+    --art-h: clamp(64px, 21vw, 96px);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--c-surface); color: var(--c-ink);
+  font: 400 var(--fs-body)/var(--lh-body) var(--font-text);
+  letter-spacing: 0;
+  font-feature-settings: "palt";
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure, pre { margin: 0; }
+.wrap { max-width: calc(var(--content-max) + var(--gutter) * 2); margin: 0 auto; padding: var(--sp-between) var(--gutter) var(--sp-between); }
+
+/* リンク。応答は下線を濃く太くする 1 つだけ */
+a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--c-underline); }
+a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+a.go { color: var(--c-accent); text-decoration-color: var(--c-underline-accent); font-weight: 500; }
+a.go:hover { text-decoration-color: currentColor; }
+.site { font-weight: 500; text-decoration: none; letter-spacing: 0.04em; }
+.site:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* 文字の段 */
+.title { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: 700; font-feature-settings: "palt"; letter-spacing: 0.03em; }
+.heading { font-size: var(--fs-heading); line-height: var(--lh-heading); font-weight: 500; font-feature-settings: "palt"; }
+.small { font-size: var(--fs-small); line-height: var(--lh-small); }
+.muted { color: var(--c-muted); }
+.state { font-weight: 700; }
+.measure { max-width: var(--measure); }
+
+/* 頭の部分と足元 */
+.head { margin-bottom: var(--sp-between); }
+.foot { margin-top: var(--sp-section); color: var(--c-muted); font-size: var(--fs-small); line-height: var(--lh-small); }
+
+/* 絵の列。線は地面の 1 本だけ。絵と作品名を 1 つのリンクにし、線は背景で絵の足元に引く */
+.stage { display: flex; gap: clamp(8px, 3vw, 48px); padding-left: clamp(4px, 1vw, 12px);
+  background: linear-gradient(var(--c-ground), var(--c-ground)) 0 calc(var(--art-h) - var(--ground-w)) / 100% var(--ground-w) no-repeat; }
+.fig { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.fig img { height: var(--art-h); width: auto; }
+.fig span { margin-top: var(--sp-row); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 500;
+  text-decoration: underline 1px var(--c-underline); text-underline-offset: 0.22em; text-align: center; }
+.fig:hover span { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+/* ついよみの鳥は元の絵で右と下が画像の縁で切れている。切れた右の縁を地面の線の右端にそろえる */
+.fig:last-child { align-items: flex-end; }
+/* その作品名は、ほかの 3 匹と同じく絵の中央の下に置く(幅を絵の幅 257:320 にそろえる)。screen-review.md の S3 */
+.fig:last-child span { width: calc(var(--art-h) * 257 / 320); }
+
+/* トップ */
+.intro { margin-top: var(--sp-between); }
+.intro p + p { margin-top: var(--sp-group); }
+.works { margin-top: var(--sp-section); }
+.works .heading { margin-bottom: var(--sp-group); }
+.list { list-style: none; padding: 0; display: grid; grid-template-columns: max-content minmax(0, var(--measure)); column-gap: 32px; row-gap: var(--sp-group); align-items: baseline; }
+.list li { display: contents; }
+.list .name a { font-weight: 500; }
+.kind { color: var(--c-muted); font-size: var(--fs-small); margin-left: 0.6em; white-space: nowrap; }
+.list .one { font-size: var(--fs-small); line-height: var(--lh-small); }
+@media (max-width: 819px) {
+  .list { grid-template-columns: 1fr; row-gap: 0; }
+  .list .one { margin: var(--sp-row) 0 var(--sp-group); }
+}
+
+/* 作品のページ */
+.work-top { display: grid; gap: var(--sp-between); }
+.lede { margin-top: var(--sp-group); }
+.get { margin-top: var(--sp-between); list-style: none; padding: 0; display: grid; gap: var(--sp-group); }
+.get li { display: flex; flex-wrap: wrap; column-gap: 0.8em; row-gap: var(--sp-row); align-items: baseline; }
+.get .env { font-size: var(--fs-small); color: var(--c-muted); }
+.note { margin-top: var(--sp-group); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--c-muted); }
+.shot figcaption { margin-top: var(--sp-row); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--c-muted); }
+@media (min-width: 1024px) {
+  .work-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: start; }
+}
+.body { margin-top: var(--sp-section); }
+.body > * + * { margin-top: var(--sp-group); }
+.body .heading { margin-top: var(--sp-between); }
+.body ul, .body ol { padding-left: 1.4em; }
+.body li + li { margin-top: var(--sp-row); }
+.tail { margin-top: var(--sp-section); display: grid; gap: var(--sp-group); }
+pre { font: 400 var(--fs-small)/1.7 var(--font-code); overflow-x: auto; letter-spacing: 0; padding: 0 0 0 1em; border-left: 0; }
+.name .state { margin-left: 0.6em; white-space: nowrap; font-size: var(--fs-small); }
+.work-top > * { min-width: 0; }
+p, li, figcaption, h1, h2 { word-break: auto-phrase; line-break: strict; text-wrap: pretty; }
+pre + figcaption { margin-top: var(--sp-group); }
+@media (max-width: 599px) {
+  .get li { flex-direction: column; align-items: flex-start; }
+  .get a.go { display: inline-block; padding-block: 7px; }
+  /* 押せる高さの 7px がリンクと動作環境の間を広げるため、行の内は 0 にし、入手先どうしの間を広げる(screen-review.md の S6) */
+  .get { gap: var(--sp-between); }
+  .get li { row-gap: 0; }
+}
+
+/* ---- 構築の段で足した部品 ---- */
+
+/* 研究のページの題の上の種類の印(ux/README.md の「線と区切り」) */
+.kind-above { display: block; color: var(--c-muted); font-size: var(--fs-small); line-height: var(--lh-small); margin-bottom: var(--sp-row); }
+
+/* 実画面は列いっぱいに置く(DESIGN.md の shot)。元の幅より大きくしない上限と、縦長の実画面の上限は、
+   作品のページの img の style 属性で画像ごとに指定する */
+.shot img { width: 100%; }
+/* 実画面と本文の図の白い地を、ページの地に溶かす。枠・影・面を足さずに、白い矩形が地の上に浮くのを消す(screen-review.md の S2) */
+.shot img, .body figure img { mix-blend-mode: multiply; }
+
+/* 作品のページの本文の図(記事) */
+.body figure img { width: 100%; height: auto; }
+/* 本文の図は、390 で縮めると文字が読めなくなるため、600px 未満では幅 640px のまま枠の中で横に送る */
+.fig-scroll { overflow-x: auto; }
+@media (max-width: 599px) { .fig-scroll img { min-width: 640px; } }
+pre:focus-visible, .fig-scroll:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+.body figcaption { margin-top: var(--sp-row); font-size: var(--fs-small); line-height: var(--lh-small); color: var(--c-muted); }
+.body .subheading { font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 500; margin-top: var(--sp-between); }
+/* 小見出しは直後の段落に寄せ、直前の段落から離す(screen-review.md の S5) */
+.body .subheading + * { margin-top: var(--sp-row); }
+
+/* 動画の作品のページ。埋め込みは 1 列で置き、直下に「YouTube で見る」を置く */
+.video { margin-top: var(--sp-between); max-width: var(--measure); }
+.video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+.video + .get { margin-top: var(--sp-group); }
+
+/* まとめのページ(/works/・/game/) */
+.summary { margin-top: var(--sp-section); display: grid; gap: var(--sp-section); } /* 作品どうしの間を項目の内より広げる(screen-review.md の S7) */
+.summary .one { margin-top: var(--sp-row); font-size: var(--fs-small); line-height: var(--lh-small); }
+.summary .get { margin-top: var(--sp-group); }
+
+/* 404 */
+.missing p { margin-top: var(--sp-group); }

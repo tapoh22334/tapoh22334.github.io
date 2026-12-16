@@ -1,0 +1,28 @@
+order: 7
+path: /uma/
+title: 競馬の勝率予測
+kind: 研究
+one: { text: 各馬の走破タイムを 1 つの値でなく分布として予測し、そこから勝率を求める研究, source: "uma.md#何をするものか" }
+lede: { text: 各馬の走破タイム(スタートからゴールまでの時間)を 1 つの値でなく分布として予測し、そこから勝率を求める研究です。, source: "uma.md#何をするものか" }
+status: { value: available, source: "uma.md#見せられるもの" }
+get:
+  - { label: サンプルサイトを見る, href: "https://tapoh22334.github.io/sample-umasec.com/", env: 2010 年 7〜8 月の開催の一覧, source: "uma.md#見せられるもの" }
+media:
+  type: image
+  src: /assets/images/uma-screenshot.png
+  width: 3148
+  height: 1303
+  alt: 1 レースの 12 頭の勝率と、各馬の走破タイムの分布を重ねた図
+  caption: { text: 勝率のページ。上に 12 頭の勝率、下に各馬の走破タイムの分布を重ねています。, source: "uma.md#何をするものか" }
+sections:
+  - { h2: 概要 }
+  - { p: 機械学習で各馬の走破タイムの分布を出力し、その分布から各馬の勝率を計算します。上の図の山が、各馬の走破タイムの分布です。, source: "uma.md#何をするものか" }
+  - { h2: 仕組み }
+  - { h3: 予測 }
+  - { p: 単純なニューラルネットワークで走破タイムを予測します。走破タイムを 1 つの値で出力するのではなく、分布として出力させることで、勝率を計算できるようにしている点が特徴です。, source: "uma.md#何をするものか" }
+  - { h3: システム }
+  - { p: 以下の図のように、データベースを解析しウェブページを生成します。図の EC2 は AWS のサーバー、S3 は AWS の保存先です。, source: "uma.md#何をするものか" }
+  - figure: { src: /assets/images/uma-architecture.svg, width: 782, height: 472, alt: データベースの解析から機械学習を経てウェブページを生成するまでの、システムの構成図 }
+    caption: システムの構成。データベースの解析・機械学習・ページ生成の流れです。
+    source: "uma.md#何をするものか"
+og: /og/site.png

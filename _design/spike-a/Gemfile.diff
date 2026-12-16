@@ -1,0 +1,8 @@
+--- /home/iwase/working/tapoh22334.github.io/Gemfile	2026-11-30 12:51:27.902083238 +0900
++++ Gemfile	2026-12-04 14:50:58.483407272 +0900
+@@ -1,4 +1,4 @@
+ source "https://rubygems.org"
+ 
+-gem "github-pages", group: :jekyll_plugins
++gem "github-pages", ">= 228", group: :jekyll_plugins
+ gem "jekyll-include-cache", group: :jekyll_plugins

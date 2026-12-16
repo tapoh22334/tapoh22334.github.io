@@ -1,0 +1,77 @@
+---
+// 作品のページ(1 作品 1 ページ。経路は作品のデータの path)。
+// 最初の画面:題・1 文・入手先・実物(REQ-001-006)。その下に段 4 の段落・機能・記事の節、末尾(REQ-001-024)。
+import Base from "../layouts/Base.astro";
+import GetLinks from "../components/GetLinks.astro";
+import Tail from "../components/Tail.astro";
+import { allWorks, type Work } from "../lib/works";
+
+export async function getStaticPaths() {
+  const works = await allWorks();
+  return works.map((w) => ({ params: { path: w.data.path.replace(/^\/|\/$/g, "") }, props: { work: w } }));
+}
+interface Props { work: Work }
+const w = Astro.props.work.data;
+const m = w.media;
+// 実画面は元の幅より大きくしない。縦長の実画面は、高さが画面を大きく超えないよう幅を 320px までにする
+const portrait = m.type === "image" && m.height > m.width;
+---
+<Base title={`${w.title} — tapoh`} description={w.lede.text} og={w.og}>
+  {m.type === "youtube" ? (
+    <div>
+      <h1 class="title">{w.title}</h1>
+      <p class="lede measure">{w.lede.text}</p>
+      <div class="video">
+        <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}`} title={m.title} width="720" height="405"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <GetLinks work={w} />
+    </div>
+  ) : (
+    <div class="work-top">
+      <div>
+        {w.kind === "研究" && <span class="kind-above">{w.kind}</span>}
+        <h1 class="title">{w.title}</h1>
+        <p class="lede measure">{w.lede.text}</p>
+        <GetLinks work={w} />
+        {w.note && <p class="note measure">{w.note.text}</p>}
+      </div>
+      {m.type === "image" ? (
+        <figure class:list={["shot", { portrait }]}>
+          <img src={m.src} alt={m.alt} width={m.width} height={m.height} style={`max-width:${portrait ? Math.min(m.width, 320) : m.width}px`} />
+          <figcaption>{m.caption.text}</figcaption>
+        </figure>
+      ) : (
+        <figure class="shot"><pre tabindex="0"><code>{m.code.replace(/\n$/, "")}</code></pre>
+          <figcaption>{m.caption.text}</figcaption></figure>
+      )}
+    </div>
+  )}
+
+  {(w.intro || w.features || w.sections) && (
+    <section class="body measure">
+      {w.intro?.map((p) => <p>{p.text}</p>)}
+      {w.features && (
+        <>
+          <h2 class="heading">機能</h2>
+          <ul>{w.features.items.map((i) => <li>{i}</li>)}</ul>
+        </>
+      )}
+      {w.sections?.map((b) =>
+        "h2" in b ? <h2 class="heading">{b.h2}</h2>
+        : "h3" in b ? <h3 class="subheading">{b.h3}</h3>
+        : "p" in b ? <p>{b.p}</p>
+        : "ul" in b ? <ul>{b.ul.map((i) => <li>{i}</li>)}</ul>
+        : "ol" in b ? <ol>{b.ol.map((i) => <li>{i}</li>)}</ol>
+        : (
+          <figure>
+            <div class="fig-scroll" tabindex="0"><img src={b.figure.src} alt={b.figure.alt} width={b.figure.width} height={b.figure.height} loading="lazy" /></div>
+            {b.caption && <figcaption>{b.caption}</figcaption>}
+          </figure>
+        ))}
+    </section>
+  )}
+
+  <Tail repo={w.repo?.href} />
+</Base>

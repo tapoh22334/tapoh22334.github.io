@@ -1,0 +1,5 @@
+✓ 内部のリンク・画像・アンカー(check-links)
+✓ 既存の URL と画像(check-urls)
+✓ 画像の許可の一覧(check-images)
+✓ 禁じた CSS(check-css)
+✓ JavaScript を出力しない(check-nojs)

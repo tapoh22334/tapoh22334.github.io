@@ -1,0 +1,20 @@
+# PR ごとの検査(value/001-astro-site/harness.md の GATE-ci-*)。
+# 公開リポジトリのため GitHub のランナーで動かす(フォークからの PR に家庭内のマシンでコードを実行させないため)。
+name: ci
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # astro build(作品のデータの型の検査を含む)→ 内部のリンク・既存の URL・画像の許可の一覧・禁じた CSS → 検査の試験
+      - run: npm run ci

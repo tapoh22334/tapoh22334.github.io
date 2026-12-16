@@ -1,0 +1,363 @@
+{
+  "id": "2026-12-16-astro-site",
+  "issue": "https://github.com/tapoh22334/tapoh22334.github.io/issues/6",
+  "target_repo": "tapoh22334/tapoh22334.github.io",
+  "case": {
+    "kind": "feature",
+    "traits": {
+      "heavy": true,
+      "ui": true,
+      "presented": true,
+      "new_system": false,
+      "new_repo": false,
+      "nfr_critical": false,
+      "tech_unknowns": false,
+      "observed_metrics": false,
+      "installed": false,
+      "bug": false,
+      "autonomous": false,
+      "learn": true,
+      "motivate": true,
+      "feel": false
+    },
+    "summary": "tapoh.net(個人の制作サイト、現在は Jekyll と minimal-mistakes)を Astro で作り直し、2 回目の見本 E を基にした見た目で、トップ・作品ごとのページ・既存の URL(/uma/・/jbdrawer/・/game/・/online-game/・/works/・/oss/)を PR にする。観測:依頼文「推奨の案で決めて最後まで進めて」「実装レベルの判断は本人に聞かず、推奨で作り切って」。heavy:新しい画面(トップ・作品のページ)が増え、本番のファイルを 3 つ以上触る。ui・presented:人が見るページ(work-page)。motivate:訪問者をフォローか入手へ導く(_design/history/owner-success-is-follow-or-install.md)。依頼者の決定 adopt-astro・accent-blue・link-teasimulation・no-new-works・own-art-only・works-facts-fixed・redo-with-design-process・owner-rejects-ai-look を覆さない。成果物の種類は work-page。研究の結論は _design/research/ と _design/history/ にあり、vf-orient はそれを根拠として読む。value の成果物はリポジトリの根の value/001-astro-site/ に置く(Astro は src/ と public/ だけを配信するため公開されない)。 learn:特定の作品を目的に来た人が「その作品を理解する」(Issue の本文)。/uma/・/jbdrawer/ は仕組みを説明する記事である(_pages/uma.md)。 feel は false:動画の 2 本は YouTube の埋め込みで見せるだけで、味わわせる画面をこのサイトでは設計しない(own-art-only)。vf-intent が味わわせるを出したら列を組み直す。 開いている PR #3(/privacy/b2449b597dadec57/ のプライバシーポリシー)と #4(/others/ を外し、Makyo のリンクを makyo.tapoh.net にする)の内容を、新しいサイトに取り込む。 現在の Pages は build_type legacy(master の根を Jekyll でビルド)であり、source を GitHub Actions に切り替えてからマージしないと本番が壊れる。"
+  },
+  "inputs": [
+    "research-question"
+  ],
+  "input_refs": {},
+  "research_nodes": [
+    "site-redesign",
+    "visual-direction-question",
+    "round2-pick-cast"
+  ],
+  "history_dir": "_design/history",
+  "stages": [
+    {
+      "part": "tickets",
+      "why": "実行済み:実装の Issue #6 を github-tickets の manifest(docs/workflows/2026-12-16-astro-site.tickets.yml)で作り、Project「All Work」に載せた。設計の Issue #5 には選別の結果をコメントする。#6 は単独の Task で、親を持たない"
+    },
+    {
+      "part": "vf-orient",
+      "why": "_design/research と _design/history の結論(2 種類の訪問者・4 つの印象・round2-pick-cast)を根拠に、作る理由と価値の判定を value/001-astro-site/orient.md に書く"
+    },
+    {
+      "part": "vf-articulate",
+      "why": "トップ・作品のページ・既存の URL のページの要素を、核・支え・汎用・省略に分け、どこに設計の手間をかけるかを決める"
+    },
+    {
+      "part": "vf-requirements",
+      "why": "2 種類の訪問者の目的と、既存の URL を壊さないことを EARS の要件にする。URL の一覧は origin/master の _pages・_posts の permalink と、PR #3(/privacy/b2449b597dadec57/)・#4(/others/ の削除)を読んで確定する。/categories/・/year-archives/・/sample-post/・/sample-single/ はテーマの見本で中身がないため非スコープに書く。/assets/images/ の画像は同じパスで public/ に置く。Tea / Simulation へのリンク(依頼者の決定 link-teasimulation)を要件に入れる。/assets/icon/ の favicon と /sitemap.xml は残す。/feed.xml は記事がないため非スコープ"
+    },
+    {
+      "part": "vf-userflows",
+      "why": "制作者に興味を持った人(トップ → フォロー・入手)と、特定の作品を目的に来た人(検索や直リンク → 作品のページ → 入手・遊ぶ)の流れを列挙する"
+    },
+    {
+      "part": "vf-intent",
+      "why": "単位(トップ・作品のページ・既存の記事のページ)ごとに意図を決める。トップは惹きつけて動かす(motivate)"
+    },
+    {
+      "part": "vf-ux",
+      "why": "画面ごとの情報の順と導線を決める。見た目は round2-pick-cast の判断基準 4 つに従う。decision は _design/history に書く(research/history は使わない)"
+    },
+    {
+      "part": "vf-learn",
+      "why": "作品のページと /uma/・/jbdrawer/ の記事で、作品を理解させる単位の設計を決める(何を先に見せ、どこで実画面を見せるか)。decision は _design/history に書く(research/history は使わない)"
+    },
+    {
+      "part": "vf-motivate",
+      "why": "フォローと入手への導線を、塗りのボタンを使わずに文字のリンクで作る方法を決める。SNS は Issue #5 で未定のため、依頼者の委任(owner-delegates-round2-pick)の範囲で推奨を採り、AI の暫定の判断として記録する。decision は _design/history に書く(research/history は使わない)"
+    },
+    {
+      "part": "design-review",
+      "why": "design-lenses で orient・articulation・intent・ux・ux-learn・ux-motivate をレビューし、依頼者の指摘(AI っぽい・ボタンが浮く)を一般論より優先する。decision は _design/history に書く(research/history は使わない)"
+    },
+    {
+      "part": "usecase-review",
+      "why": "各ページと要素が、見た人の行動を変える証拠があるかを判定する。判定表は value/001-astro-site/ に残す"
+    },
+    {
+      "part": "vf-ui",
+      "why": "書体・色・余白・線のトークンと部品を、2 回目の見本 E(_design/tiles/r2-cast.html)から決める。decision は _design/history に書く(research/history は使わない)"
+    },
+    {
+      "part": "vf-harness",
+      "why": "ビルド・リンクの検査・スクリーンショットを、どの時点で誰が見るかを決める。pull_request で astro build とリンクの検査を走らせる job を GitHub のランナー(公開リポジトリのため)で置く。Pages に置く job は master への push で動かす(既定の枝は master)。日本語の文書と文言は、コミットのたびに ja-review を通す"
+    },
+    {
+      "part": "vf-acceptance-write",
+      "why": "要件と流れから受入シナリオを書く(ビルドの成功、全作品のリンク、既存の URL、2 つの画面幅)。作品の説明の文が _design/works/ と works-facts-fixed の事実に合うかもシナリオにする。own-art-only(ずんだもんの画像と Makyo の爆発の絵を使わない)もシナリオにする"
+    },
+    {
+      "part": "vf-construct",
+      "why": "Astro のサイトをリポジトリの根に作り、Jekyll のファイルを外し、GitHub Actions で Pages に置く workflow を足す。spike-b からは作品のデータとページの経路だけを引き継ぎ、見た目は vf-ui の決定(見本 E)から作る(前回の試作の見た目は依頼者が退けた)。作業は redesign-mockups の枝で行い、_design と docs/workflows も同じ PR に含める。verify-contract.sh などは PROJECT=リポジトリの根、FEATURE=001-astro-site で動かす"
+    },
+    {
+      "part": "code-review",
+      "why": "PR の前に code-practice-reviewer でレビューし、確かな指摘を直す"
+    },
+    {
+      "part": "screen-review",
+      "why": "1440px と 390px のスクリーンショットを design-lenses の画面の段と product-design-reviewer で見る"
+    },
+    {
+      "part": "vf-acceptance-run",
+      "why": "受入シナリオを実際のビルドの出力に対して走らせる"
+    },
+    {
+      "part": "vf-trace",
+      "why": "要件・流れ・シナリオ・実装の対応表を作る"
+    },
+    {
+      "part": "vf-retro",
+      "why": "工程の振り返りを書き、提案箱に入れる候補を挙げる"
+    },
+    {
+      "part": "ship",
+      "why": "PR を作り、CI を確かめる。PR の本文・artifact で公開するサイトの文言・value/ の日本語の文書は、公開とコミットの前に ja-review を通す。利用者が見る手段として、astro build の出力を artifact で公開し(根からの絶対パスのリンクと画像が artifact で開けるかを確かめ、開けなければ相対パスで組み直した版を公開する)、URL を報告に書く。マージは公開を伴うためしない。Pages の source を GitHub Actions に切り替えてからマージする順序と手順を、PR の本文と needs-human の Issue(担当 tapoh22334)に書く。切り替えのあとにカスタムドメイン tapoh.net が Pages の設定に残っていることの確認も手順に入れる。PR #3・#4 は、新しい PR に取り込んだことをコメントし、閉じるのは新しい PR のマージのあとに利用者が行うと書く(先にマージされても、新しい PR が同じ内容を持つので二重にならない)。history-sources.tsv の名前は tapoh-net にする"
+    },
+    {
+      "part": "safe-close",
+      "why": "記録を残し、作業データを消して終える。結果ごとに切り替えるかを判定する。_design/history を research-reports の history-sources.tsv に登録する PR を作る。collect-history は master を読むため、表示されるのは実装の PR のマージのあとであると PR に書く"
+    }
+  ],
+  "skipped": [],
+  "owner": {
+    "held_by": "組んだセッション",
+    "note": "上限に達したら、続ける・打ち切る・委ねるを決めて owner_decisions に書く(vf-compose の「工程の責任者」)"
+  },
+  "loops": [
+    {
+      "name": "design-review",
+      "parts": [
+        "design-review"
+      ],
+      "what": "観点ごとのレビューと設計の文書の修正を繰り返す",
+      "max": 2,
+      "count": 0
+    },
+    {
+      "name": "usecase-review",
+      "parts": [
+        "usecase-review"
+      ],
+      "what": "fiction の判定から vf-orient・ux/ へ戻り、判定し直す",
+      "max": 1,
+      "count": 0
+    },
+    {
+      "name": "code-review",
+      "parts": [
+        "code-review"
+      ],
+      "what": "PR の前のレビューと修正を繰り返す",
+      "max": 2,
+      "count": 0
+    },
+    {
+      "name": "screen-review",
+      "parts": [
+        "screen-review"
+      ],
+      "what": "画面のレビューと修正を繰り返す",
+      "max": 2,
+      "count": 0
+    },
+    {
+      "name": "vf-acceptance-run",
+      "parts": [
+        "vf-acceptance-run"
+      ],
+      "what": "受入で外れたときに vf-construct へ戻り、走らせ直す",
+      "max": 2,
+      "count": 0
+    }
+  ],
+  "owner_decisions": [
+    {
+      "loop": "review",
+      "after": 3,
+      "decision": "continue",
+      "extend_by": 1,
+      "reason": "block は 5→1→1 件で、どの回の block も列の中の 1 か所の書き漏れで、直前の回の block は直っている。直前の回と同数のため、上限の判断の表では「続ける」の行に当たらない(どの行にも当たらず、表のとおりなら委ねる)。依頼者は 2026-12-16 に、判断で止まらず最後まで作り切るよう指示した(owner-delegates-round2-pick)。そのため表から外れて 1 回だけ続ける。この逸脱は完了の報告と提案箱に書く"
+    }
+  ],
+  "review": {
+    "reviewer": "adversarial",
+    "max_rounds": 3,
+    "rounds": [
+      {
+        "verdict": "revise",
+        "findings": [
+          {
+            "claim": "PR #3・#4 の URL と変更を扱う段がない",
+            "severity": "block",
+            "resolution": "case.summary と vf-requirements・ship の why に取り込みを書いた"
+          },
+          {
+            "claim": "利用者が完成したサイトをブラウザで見る手段がない",
+            "severity": "block",
+            "resolution": "ship で astro build の出力を artifact で公開し、URL を報告に書くことにした"
+          },
+          {
+            "claim": "Pages の source の切り替えとマージの順序を利用者に渡す手順がない",
+            "severity": "block",
+            "resolution": "ship の why に、PR の本文と needs-human の Issue に順序と手順を書くと明記した"
+          },
+          {
+            "claim": "_design/value では verify-contract.sh が止まる",
+            "severity": "block",
+            "resolution": "value はリポジトリの根の value/001-astro-site/ に置く"
+          },
+          {
+            "claim": "learn が false で、作品を理解させる単位を設計する段がない",
+            "severity": "block",
+            "resolution": "learn を true にし、vf-learn を足した"
+          },
+          {
+            "claim": "feel を false にした根拠がない",
+            "severity": "note",
+            "resolution": "case.summary に根拠と、味わわせるが出たときに組み直すことを書いた"
+          },
+          {
+            "claim": "Issue が未作成",
+            "severity": "note",
+            "resolution": "GraphQL の制限が解けるまで背景で manifest の作成を繰り返す。tickets の why に書いた"
+          },
+          {
+            "claim": "vf-ux・vf-ui などの decision の置き場",
+            "severity": "note",
+            "resolution": "各段の why に _design/history と書いた"
+          },
+          {
+            "claim": "SNS が未定",
+            "severity": "note",
+            "resolution": "vf-motivate の why に暫定の判断として記録すると書いた"
+          },
+          {
+            "claim": "PR で走るビルドの job がない",
+            "severity": "note",
+            "resolution": "vf-harness の why に書いた"
+          },
+          {
+            "claim": "既存の URL の一覧の漏れ",
+            "severity": "note",
+            "resolution": "vf-requirements の why に非スコープと画像の扱いを書いた"
+          },
+          {
+            "claim": "history-sources.tsv の登録",
+            "severity": "note",
+            "resolution": "safe-close の why に書いた"
+          },
+          {
+            "claim": "文言の事実の確認",
+            "severity": "note",
+            "resolution": "vf-acceptance-write の why に書いた"
+          }
+        ]
+      },
+      {
+        "verdict": "revise",
+        "findings": [
+          {
+            "claim": "vf-orient と usecase-review の why に _design/value が残る",
+            "severity": "block",
+            "resolution": "value/001-astro-site/ に直した"
+          },
+          {
+            "claim": "Tea / Simulation のリンクを入れる段がない",
+            "severity": "note",
+            "resolution": "vf-requirements の why に書いた"
+          },
+          {
+            "claim": "artifact で絶対パスのリンクが開けないおそれ",
+            "severity": "note",
+            "resolution": "ship の why に確認と組み直しを書いた"
+          },
+          {
+            "claim": "Actions へ切り替えたあとのカスタムドメイン",
+            "severity": "note",
+            "resolution": "ship の why の手順に確認を入れた"
+          },
+          {
+            "claim": "PR #3・#4 を閉じるかが未定",
+            "severity": "note",
+            "resolution": "コメントし、閉じるのは利用者が新しい PR のマージのあとに行うと書いた"
+          }
+        ]
+      },
+      {
+        "verdict": "revise",
+        "findings": [
+          {
+            "claim": "サイトの文言と value/ の文書を ja-review に通す段がない",
+            "severity": "block",
+            "resolution": "ship の why に、artifact の公開とコミットの前に ja-review を通すと書いた"
+          },
+          {
+            "claim": "tickets の why が古い",
+            "severity": "note",
+            "resolution": "#6 で実行済みと書いた"
+          },
+          {
+            "claim": "spike-b から前回の見た目を持ち込むおそれ",
+            "severity": "note",
+            "resolution": "データと経路だけを引き継ぐと限定した"
+          },
+          {
+            "claim": "覆さない決定の一覧の漏れと own-art-only の受入",
+            "severity": "note",
+            "resolution": "summary と vf-acceptance-write の why に足した"
+          },
+          {
+            "claim": "/assets/icon/・sitemap・feed の扱い",
+            "severity": "note",
+            "resolution": "vf-requirements の why に書いた"
+          },
+          {
+            "claim": "作業する枝が書かれていない",
+            "severity": "note",
+            "resolution": "vf-construct の why に redesign-mockups と書いた"
+          },
+          {
+            "claim": "history-sources の登録はマージ後に表示される",
+            "severity": "note",
+            "resolution": "safe-close の why に書いた"
+          }
+        ]
+      },
+      {
+        "verdict": "pass",
+        "findings": [
+          {
+            "claim": "design-review の対象に intent・ux-learn・ux-motivate がない",
+            "severity": "note",
+            "resolution": "why に足した"
+          },
+          {
+            "claim": "コミット前の ja-review が ship だけにある",
+            "severity": "note",
+            "resolution": "vf-harness の why に、コミットのたびに通すと書いた"
+          },
+          {
+            "claim": "Pages の job の起動の枝",
+            "severity": "note",
+            "resolution": "master への push と書いた"
+          },
+          {
+            "claim": "#5 へのコメントの状態",
+            "severity": "note",
+            "resolution": "次の段に進む前に投稿する"
+          },
+          {
+            "claim": "history-sources の名前の衝突",
+            "severity": "note",
+            "resolution": "tapoh-net にすると書いた"
+          }
+        ]
+      }
+    ],
+    "verdict": "pass"
+  }
+}

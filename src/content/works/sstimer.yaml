@@ -1,0 +1,24 @@
+order: 3
+path: /works/sstimer/
+title: sstimer
+kind: アプリ
+one: { text: スライダーを動かすと、時間の設定と開始が同時にできるタイマー, source: "sstimer.md#何をするものか" }
+lede: { text: スライダーを動かすと、時間の設定と開始が同時にできるタイマーです。, source: "sstimer.md#何をするものか" }
+status: { value: available, source: "sstimer.md#何をするものか" }
+get:
+  - { label: BOOTH で入手, href: "https://tapoh.booth.pm/items/4374429", env: Windows・無料, source: "sstimer.md#何をするものか" }
+note: { text: BOOTH には、300 円で作者を応援できる版もあります。, source: "sstimer.md#何をするものか" }
+media:
+  type: image
+  src: /img/sstimer-ui.jpg
+  width: 110
+  height: 295
+  alt: sstimer のウィンドウ。縦のスライダーに 15・30・45 の目盛りがある
+  caption: { text: sstimer のウィンドウ。上に時間の表示、下に縦のスライダーがあります。, source: "sstimer.md#実際の画面" }
+intro:
+  - { text: 縦のスライダーのつまみを動かすと時間が決まり、そのままタイマーが始まります。目盛りは 15・30・45 です。, source: "sstimer.md#実際の画面" }
+features:
+  items: [ほかのウィンドウより前面に表示したままにする, 通知の音を選ぶ]
+  source: "sstimer.md#何をするものか"
+repo: { href: "https://github.com/tapoh22334/sstimer", source: "sstimer.md#何をするものか" }
+og: /og/chick.png

@@ -1,0 +1,24 @@
+order: 4
+path: /works/minipomo/
+title: ミニポモ
+kind: アプリ
+one: { text: 25 分の作業と 5 分の休憩の区切りを、声でも知らせる小さなタイマー, source: "minipomo.md#何をするものか" }
+lede: { text: ほかのウィンドウに隠れず画面の端に表示されたままの、小さなポモドーロタイマーです。, source: "minipomo.md#何をするものか" }
+status: { value: available, source: "minipomo.md#何をするものか" }
+get:
+  - { label: BOOTH で入手, href: "https://tapoh.booth.pm/items/4253271", env: Windows・無料, source: "minipomo.md#何をするものか" }
+note: { text: BOOTH には、中身が同じで、300 円で作者を応援できる版もあります。, source: "minipomo.md#何をするものか" }
+media:
+  type: image
+  src: /img/minipomo-ui.png
+  width: 586
+  height: 372
+  alt: ミニポモの本体の小さなウィンドウと、設定のウィンドウ
+  caption: { text: 左が本体のウィンドウ、右が設定のウィンドウ。この画面では、作業の時間を 45 分に変えています。, source: "minipomo.md#実際の画面" }
+intro:
+  - { text: 25 分・5 分・20 分の 3 つの時間がウィンドウに並びます。ポモドーロは、25 分の作業と 5 分の休憩を繰り返し、4 回ごとに長く休む時間の区切り方です。, source: "minipomo.md#何をするものか" }
+features:
+  items: [3 つの時間を設定で変える, 知らせ方を「音+声」「音」「トースト(画面に出る通知)」から選ぶ]
+  source: "minipomo.md#何をするものか"
+repo: { href: "https://github.com/tapoh22334/minipomo", source: "minipomo.md#何をするものか" }
+og: /og/site.png

@@ -1,0 +1,12 @@
+{
+  "$comment": "サイトの設定。SNS の URL を空にすると、そのリンクと句がどのページからも消える(REQ-001-035)。Tea / Simulation の行き先と文はここだけで替える(REQ-001-018)。",
+  "sns": {
+    "x": "https://twitter.com/tapoh22334",
+    "youtube": "https://www.youtube.com/@tapoh",
+    "github": "https://github.com/tapoh22334"
+  },
+  "teasimulation": {
+    "url": "https://www.youtube.com/@teasimulation",
+    "label": "Tea / Simulation を YouTube で見る"
+  }
+}

@@ -1,0 +1,25 @@
+order: 1
+path: /works/hatodokei/
+title: 鳩時計時報
+kind: アプリ
+one: { text: 毎正時に、つくよみちゃんなどの合成音声の声で時刻を読み上げる時報アプリ, source: "hatodokei.md#何をするものか" }
+lede: { text: 毎正時に、つくよみちゃんなどの合成音声の声で時刻を読み上げる時報アプリです。, source: "hatodokei.md#何をするものか" }
+status: { value: available, source: "hatodokei.md#何をするものか" }
+get:
+  - { label: Microsoft Store で入手, href: "https://www.microsoft.com/store/apps/9N65C3J2BSMD", env: Windows・無料, source: "hatodokei.md#何をするものか" }
+  - { label: BOOTH で入手, href: "https://tapoh.booth.pm/items/4187459", env: Windows・Mac(Apple シリコン)・無料, source: "hatodokei.md#何をするものか" }
+note: { text: BOOTH には、中身が同じで、300 円で作者を応援できる版もあります。, source: "hatodokei.md#何をするものか" }
+media:
+  type: image
+  src: /img/hatodokei-ui.png
+  width: 1081
+  height: 766
+  alt: 鳩時計時報の設定画面。0 時から 23 時までの行が並ぶ
+  caption: { text: 設定の画面。時刻ごとに、声と音量を選べます。, source: "hatodokei.md#実際の画面" }
+intro:
+  - { text: 正時ごとに時刻を読み上げます。設定は 0 時から 23 時までの 24 行の表で、時刻ごとに声と音量を変えられます。, source: "hatodokei.md#実際の画面" }
+features:
+  items: [特定の時刻だけ鳴らさない, 声をまとめて変える・ランダムにする, 自分の音声ファイル(ogg・mp3・wav・flac)を使う]
+  source: "hatodokei.md#何をするものか"
+repo: { href: "https://github.com/tapoh22334/hatodokei", source: "hatodokei.md#何をするものか" }
+og: /og/hato.png

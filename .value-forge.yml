@@ -1,0 +1,3 @@
+engine: native
+build_check: npm run ci
+acceptance_runner: "bash tests/acceptance/run.sh"

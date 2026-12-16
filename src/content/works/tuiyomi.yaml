@@ -1,0 +1,22 @@
+order: 10
+path: /works/tuiyomi/
+title: ついよみ
+kind: アプリ
+one: { text: X(旧 Twitter)のタイムラインを、音声合成ソフトの声で読み上げるアプリ, source: "tuiyomi.md#何をするものか" }
+lede: { text: X(旧 Twitter)のタイムラインを、音声合成ソフトの声で読み上げるアプリです。, source: "tuiyomi.md#何をするものか" }
+status: { value: unavailable, source: "tuiyomi.md#何をするものか" }
+get:
+  - { label: BOOTH を見る, href: "https://tapoh.booth.pm/items/4503494", env: Windows・macOS(試験版)・無料, source: "tuiyomi.md#何をするものか" }
+note: { text: 使うには、VOICEVOX などの音声合成ソフトが別に必要です。, source: "tuiyomi.md#何をするものか" }
+media:
+  type: image
+  src: /img/tuiyomi-ui.jpg
+  width: 558
+  height: 1024
+  alt: ついよみの画面。ツイートが縦に並ぶ
+  caption: { text: タイムラインの画面。ツイートが縦に並び、上のバーで再生と音量を操作します。, source: "tuiyomi.md#実際の画面" }
+features:
+  items: [タイムラインと検索結果の読み上げ, 話者の変更, 画像の表示]
+  source: "tuiyomi.md#何をするものか"
+repo: { href: "https://github.com/tapoh22334/twradio", source: "tuiyomi.md#名前と表記の確認" }
+og: /og/tuiyomi-bird.png

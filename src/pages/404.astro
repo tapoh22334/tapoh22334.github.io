@@ -1,0 +1,11 @@
+---
+// 存在しない URL(/others/・テーマの見本の URL を含む)で返すページ(REQ-001-030)。
+import Base from "../layouts/Base.astro";
+---
+<Base title="ページが見つかりません — tapoh" description="ページが見つかりません。" og="/og/site.png" noindex>
+  <section class="missing measure">
+    <h1 class="title">ページが見つかりません</h1>
+    <p>URL が変わったか、ページがなくなりました。作品はトップの一覧にあります。</p>
+    <p><a class="go" href="/#works">トップの作品の一覧へ</a></p>
+  </section>
+</Base>

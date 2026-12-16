@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vvcore — tapoh</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"><link rel="stylesheet" href="tokens.css"></head>
+<body><div class="wrap">
+<header class="head"><a class="site" href="index.html">tapoh</a></header>
+<div class="work-top">
+<div>
+<h1 class="title">vvcore</h1>
+<p class="lede measure">Rust から VOICEVOX CORE を呼び出すための、非公式のライブラリ。</p>
+<ul class="get"><li><a class="go" href="https://crates.io/crates/vvcore">crates.io で見る</a><span class="env">Rust・MIT</span></li></ul>
+<p class="note measure">VOICEVOX CORE は、無料の音声合成ソフト VOICEVOX の音声合成の部分を、ほかのプログラムから呼び出せるようにしたライブラリです。vvcore は、その初期化と解放を Rust の型で包み、高い水準の API で呼び出せるようにします。</p>
+</div>
+<figure class="shot"><pre><code>use std::io::Write;
+use vvcore::*;
+
+fn main() {
+    let dir = std::ffi::CString::new("open_jtalk_dic_utf_8-1.11").unwrap();
+    let vvc = VoicevoxCore::new_from_options(AccelerationMode::Auto, 0, true, dir.as_c_str()).unwrap();
+
+    let text: &amp;str = "こんにちは";
+    let speaker: u32 = 1;
+    let wav = vvc.tts_simple(text, speaker).unwrap();
+
+    let mut file = std::fs::File::create("audio.wav").unwrap();
+    file.write_all(&amp;wav.as_slice()).unwrap();
+}</code></pre>
+<figcaption>README の例。文字列「こんにちは」から WAV を作り、audio.wav に書き出します。</figcaption></figure>
+</div>
+<section class="body measure">
+<h2 class="heading">使うときの注意</h2>
+<p>テストは単一のスレッドでしか実行できません。</p>
+</section>
+<section class="tail measure">
+<p>作者の tapoh は、新しい作品ができると <a class="go" href="https://twitter.com/tapoh22334">X</a> で知らせ、動画は <a class="go" href="https://www.youtube.com/@tapoh">YouTube</a> に載せています。</p>
+<p><a class="go" href="https://github.com/tapoh22334/voicevox-core-rs">GitHub でソースコードを見る</a></p><p><a class="go" href="index.html">tapoh の作品の一覧を見る</a></p>
+</section>
+<footer class="foot"><a href="https://www.youtube.com/@teasimulation">Tea / Simulation を YouTube で見る</a></footer>
+</div></body></html>

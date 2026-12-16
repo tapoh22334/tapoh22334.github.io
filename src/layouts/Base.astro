@@ -1,0 +1,53 @@
+---
+// 全ページに共通の枠。頭の部分のサイト名(REQ-001-019)・足元の Tea / Simulation のリンク(REQ-001-018)・
+// 題と説明と絵の OGP(REQ-001-020)を出す。JavaScript は使わない(REQ-001-033)。
+import "../styles/global.css";
+import { site } from "../lib/site";
+import { FONT_CSS } from "../lib/font-subset.mjs";
+
+interface Props {
+  title: string;
+  description: string;
+  og: string; // /og/*.png(作者の絵。own-art-only)
+  noindex?: boolean;
+}
+const { title, description, og, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(og, Astro.site);
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tapoh" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {/* ビルドの後に、サイトで使う文字だけを text= で指定した URL に書き換える(src/lib/font-subset.mjs) */}
+    <link rel="stylesheet" href={FONT_CSS} />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="head"><a class="site" href="/">tapoh</a></header>
+      <main>
+        <slot />
+      </main>
+      <footer class="foot"><a href={site.teasimulation.url}>{site.teasimulation.label}</a></footer>
+    </div>
+  </body>
+</html>

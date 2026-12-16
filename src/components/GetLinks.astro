@@ -1,0 +1,20 @@
+---
+// 入手先の行(REQ-001-007・REQ-001-009・REQ-001-010・REQ-001-025)。全作品のページとまとめのページで、この部品だけを使う。
+// 1 行に 1 つ。リンクの直後に、その入手先の動作環境と価格を置く。利用できない作品は、リンクの隣に状態を置く。
+import type { CollectionEntry } from "astro:content";
+// inList:まとめのページでは、状態を作品名の行に出すため、入手先の行には出さない(DESIGN.md の状態の部品)
+interface Props { work: CollectionEntry<"works">["data"]; inList?: boolean }
+const { work, inList = false } = Astro.props;
+const unavailable = work.status.value === "unavailable" && !inList;
+---
+{work.get.length > 0 && (
+  <ul class="get">
+    {work.get.map((g) => (
+      <li>
+        <a class="go" href={g.href}>{g.label}</a>
+        {unavailable && <span class="state">現在は利用できない</span>}
+        {g.env && <span class="env">{g.env}</span>}
+      </li>
+    ))}
+  </ul>
+)}

@@ -1,0 +1,11 @@
+order: 6
+path: /game/zundamon-battle/
+title: ずんだもん大戦争
+kind: 動画
+one: { text: ずんだもんの球が戦う、2D の物理シミュレーションの動画, source: "marble.md#何をするものか" }
+lede: { text: キャラクターのずんだもんの絵を付けた球が戦う、2D の物理シミュレーションの動画です。, source: "marble.md#何をするものか" }
+status: { value: available, source: "marble.md#何をするものか" }
+get:
+  - { label: YouTube で見る, href: "https://www.youtube.com/watch?v=f6W94tydvJI", source: "marble.md#何をするものか" }
+media: { type: youtube, id: f6W94tydvJI, title: "ずんだもん大戦争 | Zundamon Battle | Marble Run 2d simulation" }
+og: /og/site.png

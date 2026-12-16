@@ -1,0 +1,38 @@
+
+> build
+> astro build
+
+16:08:44 [content] Syncing content
+16:08:45 [content] Synced content
+16:08:45 [types] Generated 1.41s
+16:08:45 [build] output: "static"
+16:08:45 [build] mode: "static"
+16:08:45 [build] directory: /home/iwase/working/tapoh22334.github.io/dist/
+16:08:45 [build] Collecting build info...
+16:08:45 [build] ✓ Completed in 1.54s.
+16:08:45 [build] Building static entrypoints...
+16:08:45 [vite] ✓ built in 467ms
+16:08:45 [vite] ✓ built in 47ms
+16:08:45 [build] Rearranging server assets...
+
+ generating static routes 
+16:08:45   ├─ /404.html (+22ms) 
+16:08:45   ├─ /game/index.html (+13ms) 
+16:08:45   ├─ /sitemap.xml (+6ms) 
+16:08:45   ├─ /works/index.html (+5ms) 
+16:08:45   ├─ /index.html (+6ms) 
+16:08:45   ├─ /works/hatodokei/index.html (+5ms) 
+16:08:45   ├─ /online-game/index.html (+3ms) 
+16:08:45   ├─ /works/sstimer/index.html (+3ms) 
+16:08:45   ├─ /works/minipomo/index.html (+7ms) 
+16:08:45   ├─ /game/zombie-vs-zundamon/index.html (+5ms) 
+16:08:45   ├─ /game/zundamon-battle/index.html (+2ms) 
+16:08:45   ├─ /uma/index.html (+2ms) 
+16:08:45   ├─ /jbdrawer/index.html (+2ms) 
+16:08:45   ├─ /oss/index.html (+2ms) 
+16:08:45   ├─ /works/tuiyomi/index.html (+3ms) 
+16:08:45 ✓ Completed in 131ms.
+
+16:08:45 [build] ✓ Completed in 797ms.
+16:08:45 [build] 14 page(s) built in 2.35s
+16:08:45 [build] Complete!

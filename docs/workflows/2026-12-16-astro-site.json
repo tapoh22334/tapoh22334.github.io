@@ -135,7 +135,8 @@
       ],
       "what": "観点ごとのレビューと設計の文書の修正を繰り返す",
       "max": 2,
-      "count": 0
+      "count": 2,
+      "done": true
     },
     {
       "name": "usecase-review",
@@ -144,7 +145,8 @@
       ],
       "what": "fiction の判定から vf-orient・ux/ へ戻り、判定し直す",
       "max": 1,
-      "count": 0
+      "count": 1,
+      "done": true
     },
     {
       "name": "code-review",
@@ -153,7 +155,8 @@
       ],
       "what": "PR の前のレビューと修正を繰り返す",
       "max": 2,
-      "count": 0
+      "count": 1,
+      "done": true
     },
     {
       "name": "screen-review",
@@ -162,7 +165,8 @@
       ],
       "what": "画面のレビューと修正を繰り返す",
       "max": 2,
-      "count": 0
+      "count": 2,
+      "done": true
     },
     {
       "name": "vf-acceptance-run",
@@ -171,7 +175,8 @@
       ],
       "what": "受入で外れたときに vf-construct へ戻り、走らせ直す",
       "max": 2,
-      "count": 0
+      "count": 1,
+      "done": true
     }
   ],
   "owner_decisions": [

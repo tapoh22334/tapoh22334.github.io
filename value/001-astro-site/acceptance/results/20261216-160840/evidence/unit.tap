@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: 出典の欄のない文を入れると、ビルドが失敗し、作品と欄の名前が出る(REQ-001-023)
+ok 1 - 出典の欄のない文を入れると、ビルドが失敗し、作品と欄の名前が出る(REQ-001-023)
+  ---
+  duration_ms: 3035.645547
+  type: 'test'
+  ...
+# Subtest: 存在しない節を出典にすると、ビルドが失敗する(REQ-001-023)
+ok 2 - 存在しない節を出典にすると、ビルドが失敗する(REQ-001-023)
+  ---
+  duration_ms: 3114.461457
+  type: 'test'
+  ...
+# Subtest: 入手先の URL を空にすると、ビルドが失敗し、作品と欄の名前が出る(REQ-001-036)
+ok 3 - 入手先の URL を空にすると、ビルドが失敗し、作品と欄の名前が出る(REQ-001-036)
+  ---
+  duration_ms: 5515.507346
+  type: 'test'
+  ...
+# Subtest: X の URL を空にすると、X のリンクと句がどのページからも消え、YouTube の句は残る(REQ-001-035)
+ok 4 - X の URL を空にすると、X のリンクと句がどのページからも消え、YouTube の句は残る(REQ-001-035)
+  ---
+  duration_ms: 5993.970322
+  type: 'test'
+  ...
+# Subtest: X と YouTube をどちらも空にすると、GitHub の句がトップと末尾に出る(REQ-001-035)
+ok 5 - X と YouTube をどちらも空にすると、GitHub の句がトップと末尾に出る(REQ-001-035)
+  ---
+  duration_ms: 3161.335309
+  type: 'test'
+  ...
+# Subtest: Tea / Simulation のリンク先を設定の 1 か所で替えられる(REQ-001-018)
+ok 6 - Tea / Simulation のリンク先を設定の 1 か所で替えられる(REQ-001-018)
+  ---
+  duration_ms: 3814.037623
+  type: 'test'
+  ...
+# Subtest: ついよみの状態を「利用できる」に直すと、「現在は利用できない」が消える(REQ-001-010)
+ok 7 - ついよみの状態を「利用できる」に直すと、「現在は利用できない」が消える(REQ-001-010)
+  ---
+  duration_ms: 4335.219128
+  type: 'test'
+  ...
+# Subtest: 入手先の URL が https でないと、ビルドが失敗する(REQ-001-036)
+ok 8 - 入手先の URL が https でないと、ビルドが失敗する(REQ-001-036)
+  ---
+  duration_ms: 3884.294242
+  type: 'test'
+  ...
+# Subtest: 作品のデータに知らない欄があると、ビルドが失敗する(書き間違いで内容が消えるのを防ぐ)
+ok 9 - 作品のデータに知らない欄があると、ビルドが失敗する(書き間違いで内容が消えるのを防ぐ)
+  ---
+  duration_ms: 3295.718037
+  type: 'test'
+  ...
+# Subtest: いまの出力は 5 つの検査をすべて通る
+ok 10 - いまの出力は 5 つの検査をすべて通る
+  ---
+  duration_ms: 40.102886
+  type: 'test'
+  ...
+# Subtest: links:存在しない画像とページを指すと失敗し、指した先が出る
+ok 11 - links:存在しない画像とページを指すと失敗し、指した先が出る
+  ---
+  duration_ms: 14.659227
+  type: 'test'
+  ...
+# Subtest: links:存在しないアンカーを指すと失敗する
+ok 12 - links:存在しないアンカーを指すと失敗する
+  ---
+  duration_ms: 14.202268
+  type: 'test'
+  ...
+# Subtest: urls:既存の URL を 1 つ消すと失敗し、消えた URL が出る
+ok 13 - urls:既存の URL を 1 つ消すと失敗し、消えた URL が出る
+  ---
+  duration_ms: 17.218172
+  type: 'test'
+  ...
+# Subtest: urls:既存の画像の中身が変わると失敗する。PR \#4 で外した画像があっても失敗する
+ok 14 - urls:既存の画像の中身が変わると失敗する。PR \#4 で外した画像があっても失敗する
+  ---
+  duration_ms: 16.594535
+  type: 'test'
+  ...
+# Subtest: images:爆発の絵を img と og:image に使うと失敗する
+ok 15 - images:爆発の絵を img と og:image に使うと失敗する
+  ---
+  duration_ms: 16.364325
+  type: 'test'
+  ...
+# Subtest: images:許可の一覧にない画像を使うと失敗する
+ok 16 - images:許可の一覧にない画像を使うと失敗する
+  ---
+  duration_ms: 21.127069
+  type: 'test'
+  ...
+# Subtest: css:影を足すと失敗する
+ok 17 - css:影を足すと失敗する
+  ---
+  duration_ms: 9.593088
+  type: 'test'
+  ...
+# Subtest: css:角の丸みを足すと失敗する
+ok 18 - css:角の丸みを足すと失敗する
+  ---
+  duration_ms: 8.827243
+  type: 'test'
+  ...
+# Subtest: css:動きを足すと失敗する
+ok 19 - css:動きを足すと失敗する
+  ---
+  duration_ms: 8.007081
+  type: 'test'
+  ...
+# Subtest: css:アニメーションを足すと失敗する
+ok 20 - css:アニメーションを足すと失敗する
+  ---
+  duration_ms: 8.224372
+  type: 'test'
+  ...
+# Subtest: css:リンクの背景を足すと失敗する
+ok 21 - css:リンクの背景を足すと失敗する
+  ---
+  duration_ms: 7.694671
+  type: 'test'
+  ...
+# Subtest: css:クラスで指すリンクの背景を足すと失敗する
+ok 22 - css:クラスで指すリンクの背景を足すと失敗する
+  ---
+  duration_ms: 9.316876
+  type: 'test'
+  ...
+# Subtest: css:接頭辞つきの影を足すと失敗する
+ok 23 - css:接頭辞つきの影を足すと失敗する
+  ---
+  duration_ms: 7.712082
+  type: 'test'
+  ...
+# Subtest: css:変数の角の丸みを足すと失敗する
+ok 24 - css:変数の角の丸みを足すと失敗する
+  ---
+  duration_ms: 8.291042
+  type: 'test'
+  ...
+# Subtest: css:差し色の別名の枠を足すと失敗する
+ok 25 - css:差し色の別名の枠を足すと失敗する
+  ---
+  duration_ms: 8.395162
+  type: 'test'
+  ...
+# Subtest: css:入れ子を足すと失敗する
+ok 26 - css:入れ子を足すと失敗する
+  ---
+  duration_ms: 7.477251
+  type: 'test'
+  ...
+# Subtest: css:差し色の面を足すと失敗する
+ok 27 - css:差し色の面を足すと失敗する
+  ---
+  duration_ms: 8.159163
+  type: 'test'
+  ...
+# Subtest: css:差し色の枠を足すと失敗する
+ok 28 - css:差し色の枠を足すと失敗する
+  ---
+  duration_ms: 7.984343
+  type: 'test'
+  ...
+# Subtest: css:角の丸み 0 と box-shadow: none は失敗にしない
+ok 29 - css:角の丸み 0 と box-shadow: none は失敗にしない
+  ---
+  duration_ms: 7.723325
+  type: 'test'
+  ...
+# Subtest: nojs:<script> と on* の属性と .js のファイルがあると失敗する(REQ-001-033)
+ok 30 - nojs:<script> と on* の属性と .js のファイルがあると失敗する(REQ-001-033)
+  ---
+  duration_ms: 10.245345
+  type: 'test'
+  ...
+# Subtest: 属性の値に「>」があっても、注釈の中のタグに惑わされずに読む
+ok 31 - 属性の値に「>」があっても、注釈の中のタグに惑わされずに読む
+  ---
+  duration_ms: 12.359403
+  type: 'test'
+  ...
+# Subtest: images:style 属性の url() と、a から指す画像も照合する
+ok 32 - images:style 属性の url() と、a から指す画像も照合する
+  ---
+  duration_ms: 12.812174
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 37073.168548

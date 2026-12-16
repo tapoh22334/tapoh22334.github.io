@@ -1,0 +1,35 @@
+order: 8
+path: /jbdrawer/
+title: 手書き風に描く AI
+kind: 研究
+one: { text: ペイントソフトの操作を試行錯誤で覚えさせ、単純な図形を線で描き直させる AI, source: "jbdrawer.md#何をするものか" }
+lede: { text: ペイントソフトの操作を試行錯誤で覚えさせ、単純な図形を線で描き直させる AI です。, source: "jbdrawer.md#何をするものか" }
+status: { value: available, source: "jbdrawer.md#何をするものか" }
+get: []
+media:
+  type: image
+  src: /assets/images/jbdrawer-result.svg
+  width: 256
+  height: 256
+  alt: 単純な図形の入力画像と出力画像を左右に並べた組を、1 行に 2 組ずつ 4 行並べた 8 組の結果
+  caption: { text: 単純な図形で試した結果です。各組の左が入力画像、右が出力画像です。, source: "jbdrawer.md#見せられるもの" }
+sections:
+  - { h2: 概要 }
+  - { p: 入力された画像を手書き風にして出力する AI です。, source: "jbdrawer.md#何をするものか" }
+  - figure: { src: /img/jbdrawer-abstract-no-photo.svg, width: 471, height: 132, alt: 入力画像をシステムに通し、手書き風の線画を出力する流れの図 }
+    caption: 図は概念図です。
+    source: "jbdrawer.md#何をするものか"
+  - { h2: 仕組み }
+  - { p: 強化学習の手法の 1 つである Deep Q-Network(DQN)を使い、ペイントソフトの操作を学習します。強化学習では、操作を試し、その良さを表す値(報酬)が大きくなる操作を覚えます。特徴は、報酬の計算にニューラルネットワーク(図の判別器)を使い、入力画像と出力画像(図のキャンバス)の類似度をもとに報酬を決めるところです。, source: "jbdrawer.md#何をするものか" }
+  - figure: { src: /assets/images/jbdrawer-logic.svg, width: 851, height: 146, alt: 報酬の計算にニューラルネットワークを使う、学習の仕組みの図 }
+    caption: 学習の仕組みです。入力画像とキャンバスの類似度から報酬を決めます。
+    source: "jbdrawer.md#何をするものか"
+  - { h2: システム }
+  - { p: 学習には Ape-X DQN の構成を使います。Ape-X DQN は、操作を試す役(図の Actor)を複数に分け、学習する役(図の Learner)を 1 つにする構成です。これにより、経験(試した操作とその結果の記録)を並列に作り、学習の効率を上げます。, source: "jbdrawer.md#何をするものか" }
+  - figure: { src: /assets/images/jbdrawer-architecture.svg, width: 581, height: 251, alt: 経験の生成を並列にする Ape-X DQN の構成の図 }
+    caption: Ape-X DQN の構成です。複数の Actor が経験を並列に作ります。
+    source: "jbdrawer.md#何をするものか"
+  - { h2: 結果 }
+  - { p: 単純な図形で試した結果を、ページの最初の図に示します。各組の左が入力画像、右が出力画像です。2023 年の時点では、一筆書きでかける画像だけを描けました。途中で図形が途切れているのは、打ち切りまでの操作回数が足りていないためです。, source: "jbdrawer.md#何をするものか" }
+  - { p: このページは 2023 年の版の記録です。, source: "jbdrawer.md#作者の回答(2026-12-08)" }
+og: /og/site.png

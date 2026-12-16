@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "top",
+    "target": "art"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "top",
+      "question": "何を作る人のサイトか",
+      "new_thing": null
+    }
+  ],
+  "source_node": {
+    "label": "トップに着く",
+    "metadata": {
+      "kind": "entry",
+      "question": "何を作る人のサイトか"
+    }
+  },
+  "target_node": {
+    "label": "絵の列を見る",
+    "metadata": {
+      "kind": "attribute",
+      "question": "どんなものを作っているのか",
+      "new_thing": "同じ描き方の手描きの 4 匹が、それぞれ 1 つの作品を表していること"
+    }
+  },
+  "must_know": [],
+  "must_feel": [
+    "絵が目に止まり、何の絵かを知りたくなる"
+  ],
+  "carrier": [
+    {
+      "type": "image",
+      "ref": "_design/tiles/r2-cast.html",
+      "draft": "最初の画面に、鳩・ビーバー・ひよこ・小鳥の手描きの 4 匹と、その下の作品名"
+    }
+  ]
+}

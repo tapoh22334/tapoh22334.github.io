@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "graph": "tapoh-net-follow-install",
+  "edge": {
+    "source": "use",
+    "target": "tail"
+  },
+  "intent": "動かす(従:惹きつける、わからせる)",
+  "subject": "tapoh が一人で作り続けている、手描きの絵の作品群(アプリ・ゲーム・動画・研究・ライブラリの 10 件)",
+  "reader": {
+    "state": "トップ:X や GitHub のプロフィールから、目的を持たずに来た。作品のページ:検索か X の共有から、作品の名前を目的に来た",
+    "prior_knowledge": "トップ:tapoh の名前だけを知り、作品は知らない。作品のページ:作品の名前は知っているが、中身・動作環境・作者は知らない"
+  },
+  "path_so_far": [
+    {
+      "id": "work",
+      "question": "これは何の作品か",
+      "new_thing": null
+    },
+    {
+      "id": "what",
+      "question": "これは何をするものか",
+      "new_thing": "作品が何をするかの 1 文と、実際の画面"
+    },
+    {
+      "id": "use",
+      "question": "自分が使うと、まず何が起きるのか",
+      "new_thing": "使い始めたときに最初に起きること"
+    }
+  ],
+  "source_node": {
+    "label": "使う場面を知る",
+    "metadata": {
+      "kind": "consequence",
+      "question": "自分が使うと、まず何が起きるのか",
+      "new_thing": "使い始めたときに最初に起きること"
+    }
+  },
+  "target_node": {
+    "label": "同じ作者の別の作品を知る",
+    "metadata": {
+      "kind": "consequence",
+      "question": "この作者は、ほかにも作っているのか",
+      "new_thing": "この作品とつながる、同じ作者の別の作品 1 件"
+    }
+  },
+  "must_know": [
+    "この作品の中身を読み終えたこと"
+  ],
+  "must_feel": [],
+  "carrier": [
+    {
+      "type": "text",
+      "draft": "末尾の 1 文。作品ごとに、つながる別の作品 1 件とつながりの理由を書く(design.md の表)"
+    }
+  ]
+}

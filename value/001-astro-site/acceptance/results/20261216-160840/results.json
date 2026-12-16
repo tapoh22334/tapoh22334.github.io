@@ -1,0 +1,838 @@
+{
+  "run": "2026-12-16T07:10:07.968Z",
+  "runner": "tests/acceptance/run.sh(npm run build・check-all・node --test・playwright)",
+  "counts": {
+    "e2e": {
+      "total": 59,
+      "pass": 59
+    },
+    "unit": {
+      "total": 32,
+      "pass": 32
+    },
+    "check": {
+      "total": 5,
+      "pass": 5
+    }
+  },
+  "scenarios": [
+    {
+      "name": "スマートフォンで、絵の列・自己紹介・SNS の文が最初の画面に入る",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-001",
+        "REQ-001-002",
+        "REQ-001-005"
+      ],
+      "userflow": "UF-001-001",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:390×844 で、絵の列・自己紹介・SNS の文が最初の画面に入る",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "PC で、絵の列と自己紹介が最初の画面に入る",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-001",
+        "REQ-001-002"
+      ],
+      "userflow": "UF-001-001",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:1440×900 で、絵の列と自己紹介が最初の画面に入る",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "SNS のリンクは文の中の文字のリンクで、ボタンの形をしていない",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-005",
+        "REQ-001-008"
+      ],
+      "userflow": "UF-001-001",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:SNS のリンクは文の中の文字のリンクで",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "一覧で 10 件の作品を、題・1 行・種類の印つきで見渡せる",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-003",
+        "REQ-001-004"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:一覧で 10 件の作品を",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "スマートフォンで、一覧の先頭がスクロール 1 画面分以内にある",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-004"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:390×844 で、一覧の先頭がスクロール 1 画面分以内にある",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "一覧の題と絵の列から、作品のページへ移れる",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-001",
+        "REQ-001-003"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:一覧の題と絵の列から",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "どの画面幅でも、トップが横にはみ出さず、文字が 12px 以上である",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-021"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:で、トップが横にはみ出さず、文字が 12px 以上である",
+          "matched": 5,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "久しぶりに来た人が、一覧でついよみが利用できないと分かる",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-010"
+      ],
+      "userflow": "UF-001-012",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:ついよみの行にだけ「現在は利用できない」がある",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "全ページの頭にサイト名、足元に Tea / Simulation へのリンクがある",
+      "file": "01-top.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-018",
+        "REQ-001-019"
+      ],
+      "userflow": "UF-001-013",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:全ページの頭にサイト名",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "10 件の作品のページで、題・1 文・実物・入手先が最初の画面に入る",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-006"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:で、題・1 文・入手先・実物が最初の画面に入る",
+          "matched": 20,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:入手先がないのは、研究の作品で入手先が記録にない /jbdrawer/ だけである",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "マキョウのページで、遊ぶ先と条件を知って遊びに行く",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-007",
+        "REQ-001-009",
+        "REQ-001-025"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:マキョウのページで、遊ぶ先と条件を知って遊びに行く",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "マキョウのサーバーが落ちていても、ビルドとリンクの検査は失敗しない",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-017"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "check:内部のリンク・画像・アンカー",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:いまの出力は 5 つの検査をすべて通る",
+          "matched": 1,
+          "ok": true
+        }
+      ],
+      "note": "リンクの検査が外部の URL を取得しないことで満たす。サーバーを実際に止めては試していない"
+    },
+    {
+      "name": "鳩時計時報のページで、OS に合う入手先を 1 つ選べる",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-007",
+        "REQ-001-009",
+        "REQ-001-025"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:鳩時計時報のページで、OS に合う入手先を 1 つ選べる",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "入手先のリンクは、全作品で同じ部品から出力される",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-007"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:入手先のリンクは、全作品で同じ部品から出力される",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "リンクとボタンに、塗り・影・角の丸みが付いていない",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-008"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:リンクとボタンに、塗り・影・角の丸みが付いていない",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "check:禁じた CSS",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:css:",
+          "matched": 13,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "作品のページの末尾から、SNS と作品の一覧に進める",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-024"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:作品のページの末尾から",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "ついよみのページで、入手先の隣に利用できないことが示される",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-010"
+      ],
+      "userflow": "UF-001-007",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:ついよみのページで、入手先の隣に利用できないことが示される",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "動画の作品のページで、動画を埋め込みで見られる",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-011"
+      ],
+      "userflow": "UF-001-006",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:動画の作品のページで、動画を埋め込みで見られる",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "埋め込みが遮られても、YouTube のページへ行ける",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-032"
+      ],
+      "userflow": "UF-001-006",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:埋め込みが遮られても、/game/zombie-vs-zundamon/",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "記事の作品のページに、現在の記事の内容が欠けずにある",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-014"
+      ],
+      "userflow": "UF-001-005",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:記事の作品のページに、現在の記事の内容が欠けずにある",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "vvcore のページで、コードの例を見てリポジトリへ行ける",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-006",
+        "REQ-001-012"
+      ],
+      "userflow": "UF-001-011",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:vvcore のページで",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "ソースコードが公開されている作品にだけ、リポジトリへのリンクがある",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-012"
+      ],
+      "userflow": "UF-001-011",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:ソースコードが公開されている作品にだけ",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "どの画面幅でも、作品のページが横にはみ出さない",
+      "file": "02-work-pages.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-021"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:で、作品のページとまとめのページが横にはみ出さない",
+          "matched": 5,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "「置く」とした URL と既存の画像が、同じパスで出力にある",
+      "file": "03-legacy-urls.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-015"
+      ],
+      "userflow": "UF-001-004",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "check:既存の URL と画像",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "/works/ から、目的のアプリの入手先か作品のページへ進める",
+      "file": "03-legacy-urls.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-015",
+        "REQ-001-007"
+      ],
+      "userflow": "UF-001-004",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:/works/ から、目的のアプリの入手先か作品のページへ進める",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "既存の URL を 1 つ消すと、PR の検査が失敗する",
+      "file": "03-legacy-urls.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-015",
+        "REQ-001-031"
+      ],
+      "userflow": "UF-001-004",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "unit:urls:既存の URL を 1 つ消すと失敗し、消えた URL が出る",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "存在しない URL を開くと、トップへ戻れる 404 のページが返る",
+      "file": "03-legacy-urls.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-030"
+      ],
+      "userflow": "UF-001-008",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:存在しない URL を開くと",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "プライバシーポリシーが同じ URL にあり、検索から外れている",
+      "file": "03-legacy-urls.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-016"
+      ],
+      "userflow": "UF-001-014",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:プライバシーポリシーが同じ URL にあり",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "ページと共有のカードが、ずんだもんの画像と爆発の絵を使わない",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-022",
+        "REQ-001-001"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "check:画像の許可の一覧",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:images:爆発の絵を img と og:image に使うと失敗する",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:images:許可の一覧にない画像を使うと失敗する",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "既存の URL に残す爆発の絵は、どのページからも参照されない",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-022",
+        "REQ-001-015"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "check:画像の許可の一覧",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "check:既存の URL と画像",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:images:爆発の絵を img と og:image に使うと失敗する",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "共有のカードに、題・説明・作者の絵が出る",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-020",
+        "REQ-001-022"
+      ],
+      "userflow": "UF-001-010",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:共有のカードに、題・説明・作者の絵が出る",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "作品のデータの文は、どれも _design/works/ の出典の節を指している",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-023",
+        "REQ-001-009"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "unit:出典の欄のない文を入れると",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:存在しない節を出典にすると",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "作品の事実のうち機械で照合できるものが、記録と一致する",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-023",
+        "REQ-001-009",
+        "REQ-001-010"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:390×844 の鳩時計時報のページで",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:マキョウのページで、遊ぶ先と条件を知って遊びに行く",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:ついよみの行にだけ「現在は利用できない」がある",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:動画の作品のページで",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:Twitter は単独で出ず",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "e2e:記事の作品のページに",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "出典のない文か、空の入手先を作品のデータに入れると、ビルドが失敗する",
+      "file": "04-own-art-and-facts.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-023",
+        "REQ-001-036"
+      ],
+      "userflow": "UF-001-016",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "unit:出典の欄のない文を入れると",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "unit:入手先の URL を空にすると",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "JavaScript を止めても、全ページの内容とリンクが表示される",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-033"
+      ],
+      "userflow": "UF-001-003",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "e2e:JavaScript を止めても",
+          "matched": 1,
+          "ok": true
+        },
+        {
+          "evidence": "check:JavaScript を出力しない",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "ウェブフォントが読み込めなくても、はみ出さず、入手先の位置が動かない",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-034"
+      ],
+      "userflow": "UF-001-001",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "e2e:で、はみ出さず、入手先が最初の画面に入る",
+          "matched": 2,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "存在しない画像やページを指すと、PR の検査が失敗する",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-031"
+      ],
+      "userflow": "UF-001-002",
+      "priority": "core",
+      "evidence": [
+        {
+          "evidence": "unit:links:存在しない画像とページを指すと失敗し",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "作品の状態を直した PR が、検査を通って公開される",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-036",
+        "REQ-001-031"
+      ],
+      "userflow": "UF-001-016",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "unit:ついよみの状態を「利用できる」に直すと",
+          "matched": 1,
+          "ok": true
+        }
+      ],
+      "note": "GitHub のランナーで ci の workflow が動くことと、pull_request で Pages の workflow が動かないことは、ship の段の最初の PR で確かめる。この段で確かめたのは、状態を直したビルドから「現在は利用できない」が消えることだけである"
+    },
+    {
+      "name": "X の URL を空にすると、X のリンクと句がどのページからも消える",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-035"
+      ],
+      "userflow": "UF-001-017",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "unit:X の URL を空にすると",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "X と YouTube の URL をどちらも空にすると、GitHub の句が代わりに出る",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-035"
+      ],
+      "userflow": "UF-001-017",
+      "priority": "important",
+      "evidence": [
+        {
+          "evidence": "unit:X と YouTube をどちらも空にすると",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "Tea / Simulation のリンク先を、設定の 1 か所で替えられる",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-018"
+      ],
+      "userflow": "UF-001-013",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "unit:Tea / Simulation のリンク先を設定の 1 か所で替えられる",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "name": "埋め込みが読み込めない回線で、YouTube の動画のページへ行ける",
+      "file": "05-common-and-updates.feature",
+      "status": "pass",
+      "requirements": [
+        "REQ-001-032"
+      ],
+      "userflow": "UF-001-009",
+      "priority": "peripheral",
+      "evidence": [
+        {
+          "evidence": "e2e:埋め込みが遮られても、/game/zundamon-battle/",
+          "matched": 1,
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

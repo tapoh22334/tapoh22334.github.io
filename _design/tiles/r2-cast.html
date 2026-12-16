@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cast</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0}img{max-width:100%;display:block}
+body{background:#fff;color:#1d2125;font:16px/1.85 "Zen Kaku Gothic New",sans-serif}
+a{color:#1565C0}
+.w{max-width:880px;margin:0 auto;padding:56px 24px 64px}
+.name{font-weight:700;font-size:17px;margin:0 0 36px;letter-spacing:.04em}
+.stage{display:flex;align-items:flex-end;gap:clamp(8px,3vw,40px);border-bottom:2.5px solid #1d2125;padding:0 8px;margin-bottom:10px}
+.fig{display:flex;flex-direction:column;align-items:center;text-decoration:none;flex:1}
+.fig img{height:clamp(72px,15vw,150px);width:auto;margin-bottom:-3px}
+.fig span{display:none}
+.labels{display:flex;gap:clamp(8px,3vw,40px);padding:0 8px;margin-bottom:48px}
+.labels a{flex:1;text-align:center;font-size:13px;color:#5a6169;text-decoration:none}
+h1{font-size:clamp(21px,2.6vw,27px);font-weight:400;line-height:1.65;margin:0 0 16px;font-feature-settings:"palt"}
+.me{color:#5a6169;margin:0 0 56px}
+h2{font-size:13px;font-weight:500;color:#5a6169;margin:0 0 6px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid #dfe2e5}
+li{display:grid;grid-template-columns:180px 1fr 80px;gap:4px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid #dfe2e5}
+li p{margin:0;font-size:14px;color:#5a6169;line-height:1.6}
+.t{font-weight:500;text-decoration:none;color:#1d2125}
+.k{font-size:13px;color:#8a9097;text-align:right}
+.note{font-size:12px;color:#8a9097;grid-column:1;grid-row:2}
+footer{font-size:13px;color:#8a9097;margin-top:64px} footer a{color:inherit}
+@media(max-width:640px){li{grid-template-columns:1fr auto}li p{grid-column:1/-1}.note{grid-row:auto}}
+</style></head>
+<body><div class="w"><p class="name">tapoh</p>
+<div class="stage"><a class="fig" href="#"><img src="img2/hato.png" alt=""><span>鳩時計時報</span></a><a class="fig" href="#"><img src="img2/beaver.png" alt=""><span>マキョウ</span></a><a class="fig" href="#"><img src="img2/chick.png" alt=""><span>sstimer</span></a><a class="fig" href="#"><img src="img2/tuiyomi-bird.png" alt=""><span>ついよみ</span></a></div><div class="labels"><a href="#">鳩時計時報</a><a href="#">マキョウ</a><a href="#">sstimer</a><a href="#">ついよみ</a></div>
+<h1>時刻を声で知らせるアプリや、ビーバーになって読み合う対戦ゲームを作っている。</h1>
+<p class="me">新しい作品は <a href="#">X</a> と <a href="#">YouTube</a> で知らせている。コードは <a href="#">GitHub</a>、アプリは <a href="#">BOOTH</a> に置いている。</p>
+<h2>作品</h2><ul><li><a class="t" href="#">鳩時計時報</a><p>毎時、つくよみちゃんたちが時刻を読み上げる。声は 36 種類から選べる。</p><span class="k">アプリ</span></li><li><a class="t" href="#">マキョウ</a><p>ビーバーになり、2〜4 人で同時にコマンドを選ぶ。最後まで残った人が勝つ。</p><span class="k">ゲーム</span></li><li><a class="t" href="#">sstimer</a><p>スライダーを引くと、時間の設定と開始が同時に済むタイマー。</p><span class="k">アプリ</span></li><li><a class="t" href="#">ついよみ</a><span class="note">現在は利用できない</span><p>タイムラインを、音声合成ソフトの声で読み上げる。</p><span class="k">アプリ</span></li><li><a class="t" href="#">ミニポモ</a><p>作業と休憩の区切りを、声で知らせるポモドーロタイマー。</p><span class="k">アプリ</span></li><li><a class="t" href="#">ゾンビvsずんだもん</a><p>ずんだもんの球がゾンビの球から逃げる、2D の物理シミュレーション。</p><span class="k">動画</span></li><li><a class="t" href="#">ずんだもん大戦争</a><p>ずんだもんの球が戦う、2D の物理シミュレーション。</p><span class="k">動画</span></li><li><a class="t" href="#">競馬の勝率予測</a><p>走破タイムの分布を予測し、各馬の勝率を計算する。</p><span class="k">研究</span></li><li><a class="t" href="#">手書き風に描く AI</a><p>ペイントソフトの操作を強化学習で習得し、画像を一筆で描き直す。</p><span class="k">研究</span></li><li><a class="t" href="#">vvcore</a><p>VOICEVOX CORE を Rust から呼び出すライブラリ。</p><span class="k">ライブラリ</span></li></ul>
+<footer><a href="#">Tea / Simulation</a>(アプリと映像の活動)<br>© tapoh</footer></div></body></html>

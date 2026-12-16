@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ink</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400;600;800&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0}img{max-width:100%;display:block}
+body{background:#fff;color:#161616;font:16px/1.8 "M PLUS 2",sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:48px 24px 64px}
+.name{font-weight:800;font-size:18px;margin:0 0 40px}
+h1{font-size:clamp(28px,4.4vw,48px);font-weight:800;line-height:1.4;margin:0 0 20px;max-width:18em;font-feature-settings:"palt"}
+.me{margin:0 0 72px;font-size:16px} .me a{color:#161616;text-decoration-thickness:2px;text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 28px;margin-bottom:56px}
+.card{position:relative;background:var(--tint);border:2.5px solid #161616;border-radius:14px;padding:24px 24px 24px 40%;min-height:230px}
+.art{position:absolute;left:12px;bottom:12px;width:34%;height:auto;max-height:118%;object-fit:contain}
+.card h3{margin:0 0 6px;font-size:24px;font-weight:800} .card p{margin:0 0 14px;font-size:14px;line-height:1.7}
+.k{font-size:12px!important;font-weight:600;margin:0 0 4px!important}
+.note{display:block;font-size:12px;margin:-8px 0 12px}
+.btn{display:inline-block;background:#1565C0;color:#fff;border:2.5px solid #161616;border-radius:10px;padding:6px 16px;font-weight:600;font-size:14px;text-decoration:none}
+h2{font-size:18px;font-weight:800;margin:0 0 12px}
+ul{list-style:none;margin:0;padding:0;border:2.5px solid #161616;border-radius:14px}
+li{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1.5px solid #161616} li:last-child{border:0}
+li a{color:#161616;font-weight:600} li span{font-size:13px}
+footer{font-size:13px;margin-top:56px} footer a{color:inherit}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.card{padding:20px 18px 20px 116px}.art{width:96px;left:10px}}
+</style></head>
+<body><div class="w"><p class="name">tapoh</p>
+<h1>時刻を声で知らせるアプリや、ビーバーになって読み合う対戦ゲームを作っている。</h1>
+<p class="me">新しい作品は <a href="#">X</a> と <a href="#">YouTube</a> で知らせている。<a href="#">GitHub</a> ・ <a href="#">BOOTH</a></p>
+<div class="cards"><article class="card" style="--tint:#e6f6df"><img class="art" src="img2/hato.png" alt="">
+<div class="txt"><p class="k">アプリ ・ Windows・macOS</p><h3>鳩時計時報</h3><p>毎時、つくよみちゃんたちが時刻を読み上げる。声は 36 種類から選べる。</p><a class="btn" href="#">Microsoft Store で入手</a></div></article><article class="card" style="--tint:#ffe6c2"><img class="art" src="img2/beaver.png" alt="">
+<div class="txt"><p class="k">ゲーム ・ ブラウザ</p><h3>マキョウ</h3><p>ビーバーになり、2〜4 人で同時にコマンドを選ぶ。最後まで残った人が勝つ。</p><a class="btn" href="#">ブラウザで遊ぶ</a></div></article><article class="card" style="--tint:#eef7cf"><img class="art" src="img2/chick.png" alt="">
+<div class="txt"><p class="k">アプリ ・ Windows</p><h3>sstimer</h3><p>スライダーを引くと、時間の設定と開始が同時に済むタイマー。</p><a class="btn" href="#">BOOTH で入手</a></div></article><article class="card" style="--tint:#e0f5fd"><img class="art" src="img2/tuiyomi-bird.png" alt="">
+<div class="txt"><p class="k">アプリ ・ Windows</p><h3>ついよみ</h3><p>タイムラインを、音声合成ソフトの声で読み上げる。</p><span class="note">現在は利用できない</span><a class="btn" href="#">BOOTH を見る</a></div></article></div>
+<h2>ほかの作品</h2><ul><li><a href="#">ミニポモ</a><span>アプリ</span></li><li><a href="#">ゾンビvsずんだもん</a><span>動画</span></li><li><a href="#">ずんだもん大戦争</a><span>動画</span></li><li><a href="#">競馬の勝率予測</a><span>研究</span></li><li><a href="#">手書き風に描く AI</a><span>研究</span></li><li><a href="#">vvcore</a><span>ライブラリ</span></li></ul>
+<footer><a href="#">Tea / Simulation</a>(アプリと映像の活動) © tapoh</footer></div></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hour</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0}img{max-width:100%;display:block}
+body{background:#f7f9fb;color:#1b2026;font:16px/1.85 "Zen Kaku Gothic New",sans-serif}
+a{color:#1565C0}
+.w{max-width:1120px;margin:0 auto;padding:40px 28px 64px}
+.top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:9vh} .top b{font-weight:700}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:24px;margin-bottom:10vh}
+.say{white-space:nowrap;font-size:clamp(34px,6.2vw,90px);font-weight:400;line-height:1.2;margin:0;letter-spacing:-.01em}
+.cap{font-size:13px;color:#68717a;margin:16px 0 0}
+.hero img{width:min(100%,380px);justify-self:end}
+h1{font-size:clamp(19px,2.2vw,23px);font-weight:400;line-height:1.7;margin:0 0 12px;max-width:26em}
+.me{color:#5a636c;margin:0 0 72px}
+.big{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-bottom:40px}
+.big figure{margin:0} .big img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;background:#fff;box-shadow:0 0 0 1px #e1e5ea}
+.big h3{font-size:20px;font-weight:500;margin:14px 0 4px} .big p{margin:0 0 6px;font-size:14px;color:#5a636c}
+.go{font-size:14px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+li{border-top:1px solid #dfe3e8;padding:12px 0;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+li a{color:#1b2026;text-decoration:none;font-weight:500} li span{font-size:12px;color:#8a929b}
+.note{font-size:11px!important}
+footer{font-size:13px;color:#8a929b;margin-top:64px} footer a{color:inherit}
+@media(max-width:760px){.hero,.big{grid-template-columns:1fr}.hero img{width:60%}ul{grid-template-columns:1fr 1fr}}
+</style></head>
+<body><div class="w"><div class="top"><b>tapoh</b><span><a href="#">X</a> ・ <a href="#">YouTube</a> ・ <a href="#">GitHub</a></span></div>
+<div class="hero"><div><p class="say">いまは <span data-hour>14</span> 時です。</p><p class="cap">鳩時計時報が、毎時この文を読み上げる。</p></div><img src="img2/hato.png" alt=""></div>
+<h1>時刻を声で知らせるアプリや、ビーバーになって読み合う対戦ゲームを作っている。</h1>
+<p class="me">新しい作品は X と YouTube で知らせている。</p>
+<div class="big"><figure><img src="img2/hato-ui.png" alt=""><h3>鳩時計時報</h3><p>毎時、つくよみちゃんたちが時刻を読み上げる。声は 36 種類から選べる。</p><a class="go" href="#">Microsoft Store で入手</a></figure>
+<figure><img src="img2/makyo-charge.png" alt=""><h3>マキョウ</h3><p>ビーバーになり、2〜4 人で同時にコマンドを選ぶ。最後まで残った人が勝つ。</p><a class="go" href="#">ブラウザで遊ぶ</a></figure></div>
+<ul><li><a href="#">sstimer</a><span>アプリ</span></li><li><a href="#">ついよみ</a><span class="note">現在は利用できない</span><span>アプリ</span></li><li><a href="#">ミニポモ</a><span>アプリ</span></li><li><a href="#">ゾンビvsずんだもん</a><span>動画</span></li><li><a href="#">ずんだもん大戦争</a><span>動画</span></li><li><a href="#">競馬の勝率予測</a><span>研究</span></li><li><a href="#">手書き風に描く AI</a><span>研究</span></li><li><a href="#">vvcore</a><span>ライブラリ</span></li></ul>
+<footer><a href="#">Tea / Simulation</a>(アプリと映像の活動) © tapoh</footer></div><script>for(const e of document.querySelectorAll('[data-hour]'))e.textContent=new Date().getHours();</script></body></html>

@@ -18,9 +18,6 @@ main:
   - title: "OSS"
     url: "/oss/"
 
-  - title: "その他"
-    url: "/others/"
-
   # - title: "Sample Posts"
   #   url: /year-archive/
   # - title: "Sample Collections"

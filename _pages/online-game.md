@@ -11,7 +11,7 @@ tech_info:
 
 ## Makyo
 
-- [https://makyo.iwasete.tokyo](https://makyo.iwasete.tokyo)
+- [https://makyo.tapoh.net](https://makyo.tapoh.net)
  
 ![タイトル](/assets/images/makyo-thumbnail.jpg)
 
